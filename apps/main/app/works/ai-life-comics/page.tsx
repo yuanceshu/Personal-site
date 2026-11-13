@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import "../../../styles/projects/ai-life-comics.css";
+import { PictureBook } from "@/components/works/ai-life-comics/PictureBook";
 import { ComicGallery } from "@/components/works/ai-life-comics/ComicGallery";
 import { SiteHeader } from "@/components/SiteHeader";
-import { comicStories, comicVersionCount } from "@/content/projects/ai-life-comics";
+import { comicStories, comicVersionCount, ownTeamBook } from "@/content/projects/ai-life-comics";
 
 export const metadata: Metadata = {
   title: "把生活里的害怕，画成可以走进去的故事",
   description:
-    "我为 4 岁的小麦子画下的一组生活漫画：把洗鼻子、妈妈出差、等待妈妈等小事，慢慢画成可以走进去的美好故事。",
+    "我为 4 岁的小麦子画下的一组生活漫画：把洗鼻子、妈妈出差、等待妈妈和朋友相处等小事，慢慢画成可以走进去的美好故事。",
 };
 
 const scenes = [
@@ -41,13 +42,13 @@ export default function AiLifeComicsPage() {
                 <span>画成可以走进去的小故事</span>
               </h1>
               <p className="comics-hero__intro">
-                小麦子今年四岁。洗鼻子、妈妈出差、等着妈妈回家……我们试着把这些细碎的小事画成漫画，先给害怕找一个软乎乎的模样，再陪她慢慢走回生活里。
+                小麦子今年四岁。洗鼻子、妈妈出差、等着妈妈回家，还有和朋友相处时的小心事……我们试着把这些细碎的小事画成漫画，先给害怕找一个软乎乎的模样，再陪她慢慢走回生活里。
               </p>
               <div className="comics-hero__actions">
-                <a className="primary-link" href="#nose-comic">
-                  翻开第一篇 <span aria-hidden="true">↓</span>
+                <a className="primary-link" href="#own-team-comic">
+                  翻开新绘本 <span aria-hidden="true">↓</span>
                 </a>
-                <span>把日常揉得软一点，也把孩子的心事轻轻放进去。</span>
+                <a className="back-link" href="#gallery">看看以前的漫画 <span aria-hidden="true">↓</span></a>
               </div>
             </div>
 
@@ -65,14 +66,17 @@ export default function AiLifeComicsPage() {
           </div>
 
           <dl className="comics-hero__folio" aria-label="画册信息">
-            <div><dt>生活片段</dt><dd>{comicStories.length} 个</dd></div>
-            <div><dt>漫画记录</dt><dd>{comicVersionCount} 幅</dd></div>
-            <div><dt>画册主角</dt><dd>小麦子 · 四岁</dd></div>
+            <div><dt>生活故事</dt><dd>{comicStories.length + 1} 个</dd></div>
+            <div><dt>单页版本</dt><dd>{comicVersionCount} 幅</dd></div>
+            <div><dt>多页绘本</dt><dd>1 本</dd></div>
           </dl>
         </section>
 
-        <nav className="comics-scene-nav" aria-label="七个生活场景">
+        <PictureBook book={ownTeamBook} />
+
+        <nav className="comics-scene-nav" aria-label="生活故事索引">
           <div className="comics-scene-nav__track page-shell">
+            <a href="#own-team-comic"><span>08 · 新绘本</span><strong>朋友与选择</strong></a>
             {scenes.map(([index, label, href]) => (
               <a href={href} key={href}>
                 <span>{index}</span>
@@ -83,7 +87,7 @@ export default function AiLifeComicsPage() {
         </nav>
 
         <section className="comics-gallery section-pad page-shell" id="gallery" aria-labelledby="gallery-title">
-          <div className="section-index">七件日常小事 · 十三页成长记录</div>
+          <div className="section-index">以前的漫画 · 七件日常小事与十三份单页版本</div>
           <div className="editorial-grid">
             <div>
               <p className="eyebrow">翻开这本生活小画册</p>

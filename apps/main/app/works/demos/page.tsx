@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
-import { collectionDemos as demos } from "./collection-data";
 import { CollectionBrowser } from "./collection-browser";
 import "@/styles/projects/demos/collection.css";
 
@@ -15,23 +14,6 @@ export default function DemosPage() {
     <div className="demo-collection">
       <SiteHeader projectLabel="作品 / 行业 Demo 集" />
       <main id="main-content" className="collection-shell">
-        <section className="collection-hero" aria-labelledby="collection-title">
-          <div className="collection-hero-copy">
-            <p className="eyebrow">行业 Demo · {String(demos.length).padStart(2, "0")} 个场景</p>
-            <h1 id="collection-title">把 AI 放进真实场景<span>亲眼看见它如何工作</span></h1>
-            <p className="collection-lede">
-              这些都是在真实业务里聊出来的 AI 场景，你可以任选一条流程，完整走一遍。
-            </p>
-            <Link className="collection-hero-workbench" href="/works/ai-solution-lab">
-              没找到匹配的场景？去 AI 工作台搭一个 <span aria-hidden="true">↗</span>
-            </Link>
-          </div>
-          <div className="collection-hero-meta" aria-label="合集概览">
-            <div><strong>{String(demos.length).padStart(2, "0")}</strong><span>个场景</span></div>
-            <div><strong>AI</strong><span>从理解到行动</span></div>
-          </div>
-        </section>
-
         <CollectionBrowser />
 
         <section className="workbench-callout" aria-labelledby="workbench-title">

@@ -37,10 +37,10 @@ export function CollectionBrowser() {
 
       <div className="collection-section-head">
         <div>
-          <p className="eyebrow">选一个场景开始</p>
-          <h2>一些我遇到过的行业场景 点击体验完整流程</h2>
+          <p className="eyebrow">行业应用 Demo</p>
+          <h2>{"这是我遇到的一些行业场景   看看 AI 如何赋能吧"}</h2>
         </div>
-        <p>{activeCategory === allCategory ? "数据均为模拟" : `${activeCategory} · ${visibleDemos.length} 个场景`}</p>
+        <p>{activeCategory === allCategory ? "在线体验 · 模拟数据" : `${activeCategory} · ${visibleDemos.length} 个场景`}</p>
       </div>
 
       <section id="demo-grid" key={activeCategory} className="collection-grid" aria-label="行业 Demo 入口" aria-live="polite">

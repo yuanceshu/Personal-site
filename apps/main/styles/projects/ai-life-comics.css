@@ -180,7 +180,7 @@
 
 .comics-scene-nav__track {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -821,7 +821,7 @@
   }
 
   .comics-scene-nav__track {
-    grid-template-columns: repeat(7, 8.5rem);
+    grid-template-columns: repeat(8, 8.5rem);
   }
 
   .comics-method__steps li,
@@ -1063,4 +1063,50 @@
   .comic-reader__versions button.is-active {
     border-color: var(--comics-ink);
   }
+}
+
+/* 多页绘本沿用家庭画册的纸张与阅读器。 */
+.comic-book__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+}
+.comic-book__cover { margin: 0; }
+.comic-book__copy { min-width: 0; }
+.comic-book__copy h2 {
+  margin: 0.75rem 0 1rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.comic-book__format,
+.comic-book__hint {
+  color: var(--comics-ink-soft);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.comic-book__format { margin-bottom: 1.5rem; }
+.comic-book__copy .primary-link { margin-top: 1.75rem; }
+.comic-book-dialog {
+  width: 100%; max-width: none;
+  height: 100%; max-height: none;
+  margin: 0; border: 0; color: #29231f;
+}
+.comic-book-dialog::backdrop { background: #231c18; }
+.comic-book-dialog .comic-lightbox__inner { height: calc(100svh - 2.5rem); }
+.comic-book__controls select {
+  min-width: 0; min-height: 2.75rem; max-width: 100%; padding: 0.45rem;
+  border: 1px solid rgba(72, 54, 43, 0.3); border-radius: 0.35rem;
+  background: #fffdf9; color: #514943; font: inherit; font-size: 0.8125rem;
+}
+.comic-book__controls button { min-height: 2.75rem; }
+.comic-book-dialog :focus-visible { outline: 2px solid var(--accent, #0066cc); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .comic-book__grid { grid-template-columns: minmax(0, 1fr); }
+  .comic-book__cover { width: min(80vw, 22rem); justify-self: center; }
+  .comic-book-dialog .comic-lightbox__inner { height: 100svh; }
+  .comic-book__controls { grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.3rem; }
+  .comic-book__controls button { padding-inline: 0.4rem; }
 }

@@ -201,3 +201,37 @@ export const comicStories: readonly ComicStory[] = [
 ] as const;
 
 export const comicVersionCount = comicStories.reduce((total, story) => total + story.versions.length, 0);
+
+export type ComicBookPage = {
+  id: string;
+  label: string;
+  image: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+export type ComicBook = {
+  id: string;
+  title: string;
+  description: string;
+  pages: readonly ComicBookPage[];
+};
+
+export const ownTeamBook: ComicBook = {
+  id: "own-team",
+  title: "小兔子也有自己的队",
+  description: "一句“你不这样，我就不跟你玩了”，让我想给女儿做一个故事。我和 ChatGPT 一起，把舍不得朋友、又想保留自己选择的心情，画进了《小兔子也有自己的队》。希望先陪她读一读，看看朵朵怎样慢慢说出自己的想法；至于读完会怎样，还没有答案。",
+  pages: [
+    { id: "cover", label: "封面", alt: "《小兔子也有自己的队》封面：戴着小星星的兔子朵朵和狐狸栗栗、其他伙伴在森林幼儿园一起玩" },
+    { id: "page-1", label: "正文第 1 / 8 页", alt: "栗栗点子多，会帮助大家，朵朵很喜欢和她搭城堡" },
+    { id: "page-2", label: "正文第 2 / 8 页", alt: "栗栗说不给球就不跟朵朵玩，朵朵害怕失去朋友，递出了球，胸前的小星星暗下来" },
+    { id: "page-3", label: "正文第 3 / 8 页", alt: "朵朵想画画，却担心栗栗不跟自己玩，一次次改变主意，心里不太开心" },
+    { id: "page-4", label: "正文第 4 / 8 页", alt: "亲子游戏要选队，朵朵想和爸爸一队，栗栗却说不来就再也不跟她玩" },
+    { id: "page-5", label: "正文第 5 / 8 页", alt: "朵朵想起还有许多朋友愿意陪她玩，爸爸妈妈也一直爱她，胸前的小星星重新亮起来" },
+    { id: "page-6", label: "正文第 6 / 8 页", alt: "朵朵说仍然喜欢栗栗，但这次想和爸爸一队；栗栗生气离开，爸爸告诉她对方生气不一定是自己做错了" },
+    { id: "page-7", label: "正文第 7 / 8 页", alt: "朵朵和爸爸一起玩亲子游戏，又和其他朋友搭城堡、追泡泡，按自己的想法选也玩得很开心" },
+    { id: "page-8", label: "正文第 8 / 8 页", alt: "栗栗想先画画，朵朵尊重她的选择，去和其他朋友搭积木：好朋友也可以有不一样的想法" },
+    { id: "extra", label: "番外", alt: "番外《栗栗又来找朵朵了》：朵朵先画完小花，栗栗离开后想念她，又回来邀请她搭城堡，两人约定好好商量" },
+  ].map((page) => ({ ...page, image: `/projects/ai-life-comics/own-team/${page.id}.webp`, width: 1054, height: 1492 })),
+};
