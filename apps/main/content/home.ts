@@ -1,3 +1,4 @@
+import { experimentPreviews } from "@/content/experiments";
 import { getWork, type WorkCategory } from "@/content/projects/catalog";
 import { thoughts } from "@/content/thoughts";
 
@@ -71,35 +72,12 @@ export const homeHeroSections: readonly HomeSection[] = [
   homeSections[3],
 ];
 
-type Experiment = {
-  workId: string;
-  /** 卡片标题；缺省时使用作品目录中的标题 */
-  title?: string;
-  description: string;
-  image: string;
-  alt: string;
-};
+const featuredExperimentIds = ["ai-solution-lab", "ui-lab", "ai-life-comics"] as const;
 
-export const experiments: readonly Experiment[] = [
-  {
-    workId: "ai-solution-lab", title: "原型工作台",
-    description: "将一句话的模糊需求，细化成可交互原型。",
-    image: "/home/morning/workbench-preview.webp",
-    alt: "AI 工作台的实际界面：从业务想法开始梳理需求",
-  },
-  {
-    workId: "ui-lab", title: "UI 实验室",
-    description: "不同模型和 Skill，会组合出怎样的页面？",
-    image: "/home/morning/ui-lab-preview.webp",
-    alt: "UI 实验室的实际界面：并排比较同一工作台的两种设计方法",
-  },
-  {
-    workId: "ai-life-comics", title: "亲子漫画",
-    description: "孩子生活里的点滴，编织成一格格漫画。",
-    image: "/projects/ai-life-comics/nose/nose-magic.webp",
-    alt: "小麦子的生活漫画：把洗鼻子画成一场彩虹冒险",
-  },
-];
+export const experiments = featuredExperimentIds.map((workId) => ({
+  workId,
+  ...experimentPreviews[workId],
+}));
 
 export const homeWorkIds = {
   industry: "demos",

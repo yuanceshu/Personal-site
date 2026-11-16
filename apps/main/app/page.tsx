@@ -121,7 +121,12 @@ export default function Home() {
 
             <section id="experiments" className="home-card home-bento__experiments" aria-labelledby="experiments-title">
               <div className="home-card__body home-bento__experiments-intro">
-                <SectionTag section={experimentsSection} id="experiments-title" />
+                <div className="home-bento__experiments-heading">
+                  <SectionTag section={experimentsSection} id="experiments-title" />
+                  <Link className="home-bento__experiments-more" href="/experiments">
+                    查看全部实验 <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
                 <SectionLines lines={experimentsSection.lines} />
               </div>
               <div className="home-bento__experiments-grid">
@@ -130,10 +135,10 @@ export default function Home() {
                   return (
                     <Link className="home-mini" key={metadata.id} href={metadata.href} aria-labelledby={`${metadata.id}-work-title`}>
                       <div className="home-mini__image">
-                        <Image src={work.image} alt={work.alt} fill sizes="(max-width: 720px) 100vw, 20vw" />
+                        <Image src={work.image.src} alt={work.image.alt} fill sizes="(max-width: 720px) 100vw, 20vw" />
                       </div>
                       <div className="home-mini__body">
-                        <h3 id={`${metadata.id}-work-title`}>{work.title ?? metadata.title}</h3>
+                        <h3 id={`${metadata.id}-work-title`}>{work.title}</h3>
                         <p>{work.description}</p>
                         <span className="home-entry" aria-hidden="true">↗</span>
                       </div>

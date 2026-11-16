@@ -7,6 +7,7 @@ if (process.env.VERCEL && !process.env.JINGMIANSEN_SITE_URL?.trim()) {
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
+      { source: "/works/mahjong-tutorial", destination: "/projects/mahjong-tutorial/index.html" },
       {
         source: "/works/demos/yucheng",
         destination: "/projects/demos/yucheng/index.html",

@@ -2,6 +2,10 @@
 
 个人作品站主应用，承载现实身份首页、Project 000、AI 工作台及行业 Demo 集。静眠森已迁移到相邻的 `apps/jingmiansen` 独立 App，角色服务位于 `services/jingmiansen-agents`。岛见已本地验证，尚未部署。
 
+## 卡五星实战教学
+
+源码、场景与测试位于 `works/mahjong-tutorial/`，线上静态页面生成到 `public/projects/mahjong-tutorial/`。修改后从 `apps/main` 执行 `node works/mahjong-tutorial/build.mjs` 和 `node --test works/mahjong-tutorial/tests/*.test.mjs`，生成页面与源码一并提交。访客入口为 `/works/mahjong-tutorial`。课程使用教学规则，安卓真机和当地玩家规则审阅仍待完成。
+
 ## AI 供暖服务 Demo（页面临时状态）
 
 独立页面 `/works/demos/heating` 已按用户第四阶段要求加入既有 Demo 合集，并复用“返回 Demo 合集”组件。最新数据生命周期覆盖此前第一至四阶段的持久化设计：这是非生产用途的售前体验，刷新或重新打开即回到初始模拟数据。未修改其他 Demo 的存储、页面、导航或已有未提交改动。

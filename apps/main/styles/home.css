@@ -257,6 +257,10 @@
 /* AI × 实验 */
 .home-bento__experiments { grid-area: experiments; display: grid; grid-template-rows: auto 1fr; }
 .home-bento__experiments-intro { padding-bottom: 0; }
+.home-bento__experiments-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem var(--home-space-4); }
+.home-bento__experiments-more { display: inline-flex; align-items: center; gap: var(--home-space-2); min-height: 2.75rem; margin-block: -0.4rem; color: var(--blue-pressed); font-size: 0.875rem; font-weight: 550; line-height: 1.5; text-decoration: none; }
+.home-bento__experiments-more:hover, .home-bento__experiments-more:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+.home-bento__experiments-more:active { background: var(--blue-soft); }
 .home-bento__experiments-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--home-space-4); padding: var(--home-space-5) var(--home-space-6) var(--home-space-6); }
 
 .home-mini { display: grid; grid-template-rows: auto 1fr; min-width: 0; overflow: hidden; border-radius: calc(var(--radius-medium) * 0.75); background: var(--canvas); color: var(--ink); text-decoration: none; transition: transform 180ms ease-out; }

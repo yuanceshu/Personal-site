@@ -19,7 +19,7 @@ export function SiteHeader({ projectLabel }: SiteHeaderProps) {
       case "experiments":
         links.push(...experiments.map((work) => {
           const metadata = getHomeWork(work.workId, "experiment");
-          return { label: work.title ?? metadata.title, href: metadata.href };
+          return { label: work.title, href: metadata.href };
         }));
         break;
       case "creation":

@@ -60,6 +60,45 @@ test("五个目录入口定位到对应卡片并保留顶部空间", async ({ pa
   }
 });
 
+test("实验目录按策展顺序直达作品，窄屏可用键盘往返", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 812 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#experiments");
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const openDirectory = page.getByRole("link", { name: "查看全部实验" });
+  await openDirectory.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/experiments$/);
+  await expect(page.getByRole("heading", { level: 1, name: "AI × 实验" })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+
+  const back = page.getByRole("link", { name: "回到首页实验区" });
+  const links = page.getByRole("list", { name: "实验作品" }).getByRole("link");
+  const works = [
+    ["原型工作台", "/works/ai-solution-lab"],
+    ["UI 实验室", "/works/ui-lab"],
+    ["亲子漫画", "/works/ai-life-comics"],
+    ["卡五星实战教学", "/works/mahjong-tutorial"],
+  ];
+  await expect(links).toHaveCount(works.length);
+  await back.focus();
+  for (const [index, [name, href]] of works.entries()) {
+    const link = links.nth(index);
+    await expect(link).toHaveAccessibleName(name);
+    await expect(link).toHaveAttribute("href", href);
+    await page.keyboard.press("Tab");
+    await expect(link).toBeFocused();
+  }
+  await page.getByRole("link", { name: "亲子漫画", exact: true }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/works\/ai-life-comics$/);
+  await page.goBack();
+  await back.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/#experiments$/);
+  await expect(page.locator("#experiments").getByRole("heading", { level: 2 })).toBeInViewport();
+});
+
 test("普通模块排版、间距与实验卡对齐", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
@@ -177,4 +216,22 @@ test("辅助偏好与首屏图片失败仍可阅读", async ({ page }) => {
   await session.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-transparency", value: "reduce" }] });
   await expect(page.locator(".site-header")).toHaveCSS("backdrop-filter", "none");
   await expect(page.locator(".morning-copy")).toHaveCSS("background-color", "rgb(243, 239, 232)");
+});
+
+test("卡五星实验从目录进入并返回", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("/experiments");
+  await page.getByRole("link", { name: "卡五星实战教学" }).click();
+  await expect(page).toHaveURL(/\/works\/mahjong-tutorial$/);
+  await expect(page.getByText(/不同牌桌玩法可能不同/)).toBeVisible();
+  await expect(page.getByRole("button", { name: "开始练习" })).toHaveCount(8);
+  await page.getByRole("button", { name: "开始练习" }).first().click();
+  await expect(page.getByRole("button", { name: "重练" })).toBeVisible();
+  await page.getByRole("button", { name: "重练" }).click();
+  await expect(page.getByRole("button", { name: "选课" })).toBeVisible();
+  await page.getByRole("link", { name: "返回 AI × 实验" }).click();
+  await expect(page).toHaveURL(/\/experiments$/);
+  expect(errors).toEqual([]);
 });

@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153c33">
+<title>卡五星实战教学 · 八节练习</title>
+<style>:root {
+  color-scheme: light;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #172e26;
+  background: #f2f3ed;
+  line-height: 1.5;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { font: inherit; cursor: pointer; touch-action: manipulation; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #b15c16; outline-offset: 3px; }
+button:disabled { cursor: default; }
+.back { display: block; padding: .7rem max(12px, calc((100% - 640px) / 2)); color: #153c33; font-weight: 600; }
+.top {
+  background: #153c33;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: .8rem max(12px, calc((100% - 640px) / 2));
+}
+.top span { color: #c6dfd2; font-size: .8rem; white-space: nowrap; }
+main { max-width: 664px; margin: auto; padding: 12px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.4rem, 5vw, 1.9rem); }
+h2 { font-size: 1.1rem; }
+p + p { margin-top: .45rem; }
+.intro, .note, .instructions { background: #fff; padding: 14px; border-radius: 12px; }
+.intro { padding: 22px; }
+.eyebrow { color: #375e4f; font-weight: 700; font-size: .8rem; }
+.intro p { margin: .65rem 0 1rem; }
+.course-head { margin-bottom: 10px; }
+.instructions { margin-bottom: 10px; padding: 8px 12px; }
+.instructions p { margin: 0 0 .3rem; }
+.instructions details { margin-top: .15rem; }
+details { margin-top: .4rem; font-size: .92rem; }
+summary { cursor: pointer; min-height: 32px; padding: .25rem 0; }
+.table {
+  background: #184639;
+  color: #fff;
+  border-radius: 14px;
+  padding: 10px;
+}
+.table-caption { display: flex; justify-content: space-between; gap: 8px; color: #dbefe5; font-size: .84rem; }
+.rivers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+.river { background: #11392e; border-radius: 8px; padding: 5px 8px; min-height: 40px; font-size: .84rem; }
+.river span { color: #d4e8dd; }
+.hand-label { margin: 8px 0 4px; font-size: .9rem; }
+.hand {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+@media (min-width: 640px) {
+  .hand { grid-template-columns: repeat(14, minmax(0, 1fr)); }
+}
+.tile {
+  background: #fffaf0;
+  color: #173c34;
+  border: 2px solid #e0dfca;
+  border-bottom-width: 4px;
+  border-radius: 5px;
+  min-height: 57px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+.tile.drawn { border-color: #b4d878; }
+.tile.selected { background: #ffe2a5; border-color: #dd9029; }
+.note { margin-top: 10px; border: 1px solid #cfdccf; }
+.note p { font-size: .94rem; }
+.metrics { margin: 0; font-weight: 700; }
+.short-comment { margin-top: .3rem; }
+.note > details > summary { font-weight: 650; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.control {
+  min-height: 44px;
+  border: 1px solid #bacbc0;
+  background: #fff;
+  border-radius: 8px;
+  padding: .45rem .8rem;
+  color: #173c34;
+  font-weight: 650;
+}
+.primary { background: #1a5a45; color: #fff; border-color: #1a5a45; }
+.control:disabled { background: #e4e7df; color: #516159; border-color: #d4ddd1; }
+.actions .primary { flex: 1; }
+.utility { margin-top: 8px; display: flex; gap: 8px; }
+.muted { color: #496156; font-size: .86rem; }
+.lesson-list { display: grid; gap: 10px; margin-top: 12px; }
+.lesson { padding: 12px; border: 1px solid #d7e2da; border-radius: 10px; }
+.lesson p { margin: 4px 0 8px; }
+.tile-art { width: 100%; height: 100%; display: block; pointer-events: none; }
+.tile .tile-art { width: 31px; max-width: 95%; height: 38px; }
+.tile small { padding: 0 0 1px; font-size: .61rem; line-height: 1; }
+.tile.drawn { outline: 2px solid #b4d878; outline-offset: -2px; }
+.tile.selected { outline: 2px solid #a65714; outline-offset: -2px; }
+@media (max-width: 374px) {
+  .hand { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 335px) {
+  .hand { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.mini-row { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; margin-top: 3px; }
+.mini-tile { display: inline-block; width: 19px; height: 24px; border-radius: 3px; background: #fffaf0; padding: 1px; }
+.melds { color: #ddf2e7; font-size: .78rem; }
+.public-counts { color: #e7f6ec; font-size: .84rem; margin: 7px 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.compare-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 6px; margin: 8px 0; }
+.comparison-choice { text-align: left; }
+.comparison-choice small { display: block; color: #415a50; }
+.comparison-choice[aria-pressed="true"] { background: #eef6e7; border-color: #5e8855; }
+.alternative, .takeaways { padding: 10px; background: #f3f7ef; border-radius: 8px; margin-top: 8px; }
+.note h3 { font-size: .99rem; }
+.note ul { padding-left: 1.2rem; margin: .35rem 0; }
+.note li + li { margin-top: 4px; }
+.routes { font-weight: 700; }
+.routes span { color: #628275; }
+
+.table-action { text-align: center; padding: 5px 0; }
+.table-action h2 { color: #fff8d9; font-size: 1rem; }
+.last-discard { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: .85rem; }
+.table-action[data-claim] .last-discard .mini-tile { width: 38px; height: 48px; outline: 2px solid #ffda86; }
+.table-action[data-claim] h2 { margin-top: 4px; }
+.draw-label { float: right; color: #dff5ab; }
+.table-tip { padding: 0 4px; }
+
+.river .mini-tile { width: 22px; height: 34px; }
+.mini-tile small { display: block; color: #184639; text-align: center; font-size: 8px; line-height: 1; white-space: nowrap; }
+.river .mini-tile .tile-art { height: 23px; }
+.last-discard .mini-tile small { display: none; }
+
+/* S02 桌面及每张牌的空间坐标在 s02-table.mjs 中统一投影。 */
+.s02-game { max-width: 470px; margin: 0 auto; }
+.s02-table {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 360 / 235;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(#e7dcc8, #e0d2b8);
+}
+.s02-scene { display: block; width: 100%; height: 100%; overflow: hidden; }
+.s02-table-edge { fill: #73543d; stroke: #523925; stroke-width: 3; }
+.s02-felt-face { fill: #526e50; stroke: #a08260; stroke-width: 3; }
+.s02-tile-face { fill: #fff9e7; stroke: #a2916c; stroke-width: .65; }
+.s02-tile-side { fill: #cab98f; stroke: #8f8060; stroke-width: .4; }
+.s02-fresh .s02-tile-face { stroke: #ffdf8a; stroke-width: 2.2; }
+.s02-back-face { fill: #63805d; stroke: #344e36; stroke-width: .65; }
+.s02-back-side { fill: #d7c9a5; stroke: #8d8066; stroke-width: .5; }
+.s02-back-top { fill: #eee4c7; stroke: #9a8b6d; stroke-width: .5; }
+.s02-wall-front { fill: #d6c6a3; stroke: #8e8064; stroke-width: .6; }
+.s02-wall-top { fill: #829776; stroke: #526d50; stroke-width: .6; }
+.s02-own-tile.tile {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: var(--width);
+  height: var(--height);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.s02-own-tile.tile .tile-art { height: 100%; width: 100%; }
+.s02-own-top { fill: #fff8dd; stroke: #a89570; stroke-width: .6; }
+.s02-own-side { fill: #c9b895; stroke: #9a896a; stroke-width: .6; }
+.s02-own-face { fill: #fff9e7; stroke: #a89570; stroke-width: .8; }
+.s02-own-tile.tile.drawn { outline: 0; }
+.s02-own-tile.tile.selected { transform: translateY(-15%); outline: 0; }
+.s02-own-tile.tile.selected .s02-own-top { fill: #fff8dd; stroke: #a89570; stroke-width: .6; }
+.s02-own-side { fill: #c9b895; stroke: #9a896a; stroke-width: .6; }
+.s02-own-face { fill: #ffdc92; stroke: #c17d22; stroke-width: 1.4; }
+.s02-actions { min-height: 44px; }
+.s02-review { margin: 8px 0; }
+.s02-flat[data-s02-arrival], .s02-back[data-s02-arrival] { pointer-events: none; }
+body:has(.s02-game) .top { display: none; }
+
+.lesson-heading { margin: 0 0 6px; }
+.lesson-heading h1 { font-size: 1.08rem; }
+.lesson-heading p, .lesson-question { font-size: .9rem; line-height: 1.35; }
+.lesson-heading p { color: #405e50; }
+.lesson-question { margin: 0 0 7px; font-weight: 650; color: #173c34; }
+.key-choice { margin-top: 8px; }
+</style>
+</head>
+<body>
+<a class="back" href="/experiments">← 返回 AI × 实验</a>
+<header class="top"><strong>卡五星实战教学</strong><span>三人 · KWX-T1</span></header>
+<main id="app"></main>
+<noscript>请启用 JavaScript 后打开这份练习。</noscript>
+<script>'use strict';
+(() => {
+const SCRIPTS = [{"id":"S01","rule":"KWX-T1","title":"起手先理什么牌","objective":"先看看手里有几组，再想打哪张。","references":["K01","K03","K06","K07"],"dealer":0,"hands":[["1p","2p","3p","4p","5p","6p","4s","5s","7s","7s","8s","9s","Z","B"],["F","Z","9p","1p","F","B","3p","4p","5p","3s","7p","8s","5p"],["9p","9p","3p","2p","2p","7s","2s","4p","1s","3p","8p","1s","4p"]],"wall":["1p","4s","7s","8p","2s","3s","8p","1s","1p","Z","9s","5s","1s","2s","7p","B","7p","4s","5p","3s","Z","9s","3s","6s","6p","2s","F","6s","5s","8p","6s","F","9p","6p","8s","B","2p","4s","5s","6p","6s","9s","8s","7p"],"steps":[{"title":"先看起手结构","prompt":"你先出牌，打哪张？","tip":"一二三筒、四五六筒各是一组。再看看哪张牌单着。","opponents":[{"seat":1,"discard":"F"},{"seat":2,"discard":"9p"}]},{"title":"进牌后重新分组","prompt":"七条来了，这手你打哪张？","tip":"要是还有三张七条，一张能跟八九条凑一组，另两张留着做将。","opponents":[{"seat":1,"discard":"Z"},{"seat":2,"discard":"9p"}]},{"title":"检查听口与结果","prompt":"三条来了，能胡还是得打？","tip":"三四五条能凑一组。数够四组了，再看看有没有一对将。","opponents":[]}],"takeaways":["先找成组的牌和对子，再看哪张单着。","同样差一步听，也要数数各有几张能进。"]},{"id":"S02","rule":"KWX-T1","title":"两面也会变窄","objective":"看看桌上打过什么，再数能胡的牌。","references":["K04","K06","K09","K17"],"dealer":0,"prelude":[{"seat":0,"discard":"B"},{"seat":1,"discard":"2s"},{"seat":2,"discard":"2s"},{"seat":0,"discard":"8p"},{"seat":1,"discard":"3p"},{"seat":2,"discard":"6p"},{"seat":0,"discard":"B"},{"seat":1,"discard":"7p"},{"seat":2,"discard":"9p"},{"seat":0,"discard":"2p"},{"seat":1,"discard":"3p"},{"seat":2,"discard":"6p"},{"seat":0,"discard":"9p"},{"seat":1,"discard":"1p"},{"seat":2,"discard":"B"}],"steps":[{"title":"两面还是双碰","prompt":"打四筒还是五筒，你会怎么选？","tip":"留四五筒听三、六筒；留一对四筒就跟发财双碰。桌上见过的牌别算进去。","opponents":[{"seat":1,"discard":"3p"},{"seat":2,"discard":"6p"}]},{"title":"公开牌变了，再算一次","prompt":"牌又变了，这手怎么打？","tip":"要是刚才打了四筒又摸回四筒，手里看着一样，桌上已经多见了三筒、六筒和四筒。"}],"takeaways":["两面也要数张，桌上打过的得扣掉。","摸回四筒那条路，两面从 4 张未见变 2 张，双碰还有 3 张未见。"],"hands":[["1s","2s","3s","7s","8s","9s","Z","Z","Z","F","F","4p","5p","B"],["F","9p","8p","6s","8s","9s","3s","5s","3s","6s","1p","7p","Z"],["F","5s","4s","2p","9p","5p","7s","2p","3p","2s","1p","9s","4s"]],"wall":["2s","2s","8p","3p","6p","B","7p","9p","2p","3p","6p","9p","1p","B","4p","3p","6p","4p","4s","8s","5s","5p","1p","4s","4p","2p","6s","7p","1s","7s","5p","6s","7p","1s","7s","5s","8p","6p","9s","B","8p","3s","8s","1s"],"watchTiles":["3p","6p","4p","F"]},{"id":"S03","rule":"KWX-T1","title":"七对还是碰","objective":"试试碰红中和过牌，两条路各怎么打。","references":["K05","K10","K13"],"dealer":2,"teachesPong":true,"prelude":[{"seat":2,"discard":"Z"}],"steps":[{"claim":true,"title":"红中来了，碰还是过","prompt":"上家打红中，你碰还是过？","tip":"你有六对，单着一张发财。一二三筒各两张，也能凑两组顺子。","routes":{"pong":{"step":1,"draw":false},"pass":{"step":2}},"stage":1},{"title":"碰后立即舍牌","prompt":"碰了红中，接着打哪张？","tip":"一二三筒能凑两组，四条和五条两对可以双碰。","opponents":[{"seat":1,"discard":"8p"},{"seat":2,"discard":"9p"}],"routes":{"discard":{"step":3}},"stage":2},{"title":"过牌后先摸牌","prompt":"摸到四条，这手你打哪张？","tip":"打回一张四条，还是六对，等发财。","opponents":[{"seat":1,"discard":"8p"},{"seat":2,"discard":"9p"}],"routes":{"discard":{"step":3}},"stage":2},{"title":"重新核对胡牌路线","prompt":"这张摸进来，能胡吗？","tip":"没碰过，可以看看是不是七对。碰过就数四组加一对。","end":true,"stage":3}],"takeaways":["碰了红中就得打牌，七对也做不了了。","过了照常摸牌，还能留着做七对。"],"hands":[["1p","1p","2p","2p","3p","3p","4s","4s","5s","5s","Z","Z","F"],["8p","B","1p","F","Z","2p","9p","3s","6s","F","8s","B","8p"],["Z","9p","5p","1s","6p","8p","7p","2s","7s","4s","9s","3p","7p","5s"]],"wall":["4s","7p","5s","F","2p","8p","6p","B","1s","8s","7s","3s","9s","9s","5p","4p","4p","2s","7s","7p","B","9s","3s","8s","4p","8s","1p","3p","9p","2s","6s","1s","5p","4p","6s","6p","1s","3s","2s","6p","7s","9p","5p","6s"],"stageCount":3},{"rule":"KWX-T1","id":"S04","title":"有碰不一定碰","objective":"试试碰和过，看看哪条路听得更宽。","references":["K05","K10","K14"],"dealer":2,"teachesPong":true,"stageCount":4,"prelude":[{"seat":2,"discard":"2p"}],"steps":[{"stage":1,"prompt":"二筒来了，碰还是过？","tip":"一二二三筒，碰了二筒就只剩一三筒。","claim":true,"routes":{"pong":{"step":1,"draw":false},"pass":{"step":2}}},{"stage":2,"prompt":"碰完二筒，这手打哪张？","tip":"看看剩下的一筒、三筒，中间还差哪张。","opponents":[{"seat":1,"discard":"F"},{"seat":2,"discard":"7s","claimStep":3}],"routes":{"discard":{"step":5}}},{"stage":2,"prompt":"摸到四筒，这手打哪张？","tip":"把一二二三四筒摆开，试试一二三和二三四两种接法。","opponents":[{"seat":1,"discard":"F"},{"seat":2,"discard":"7s","claimStep":3}],"routes":{"discard":{"step":5}}},{"stage":3,"prompt":"七条来了，碰还是过？","tip":"碰七条要拿走这对牌。想想哪两张还能做将。","claim":true,"routes":{"pong":{"step":4,"draw":false},"pass":{"step":5}}},{"stage":4,"prompt":"碰完七条，这手打哪张？","tip":"已经碰出去的七条不能做将了。重新数一遍听口。","end":true},{"stage":4,"prompt":"轮到你摸牌了，这手打哪张？","tip":"看看这一摸接上了哪组牌，再决定出哪张。","end":true}],"takeaways":["碰之前先看对子是不是还要用来接顺子。","碰出去的对子不能再做将，打完重新数听口。"],"hands":[["1p","2p","2p","3p","7p","8p","9p","1s","2s","3s","7s","7s","B"],["Z","1p","6s","F","F","7s","8p","B","6p","1s","2s","4s","3s"],["2p","7s","5p","9p","4p","3s","5p","7p","3p","9s","8s","Z","4p","3p"]],"wall":["4p","F","8p","4s","8p","2s","9s","5s","1s","5s","6p","4s","B","B","2s","6s","8s","8s","5s","1s","3p","6p","2p","1p","9p","9s","Z","5p","9p","Z","5s","8s","7p","1p","6p","4s","3s","7p","6s","9s","4p","5p","F","6s"]},{"rule":"KWX-T1","id":"S05","title":"卡五还是宽听","objective":"同样能听，数数卡五和两面各剩几张。","references":["K02","K06","K16"],"dealer":2,"stageCount":2,"prelude":[{"seat":2,"discard":"F"},{"seat":0,"discard":"1p"},{"seat":1,"discard":"2s"},{"seat":2,"discard":"8p"},{"seat":0,"discard":"9p"},{"seat":1,"discard":"8s"},{"seat":2,"discard":"5p"}],"steps":[{"stage":1,"prompt":"四六筒缺五筒，这手打哪张？","tip":"桌上已经打过一张五筒，数数还剩几张未见。","opponents":[{"seat":1,"discard":"8p"},{"seat":2,"discard":"5p"}]},{"stage":2,"prompt":"三筒来了，留卡五还是改两面？","tip":"打三筒留四六筒。打六筒留三四筒。再看看牌河。","end":true}],"takeaways":["四六筒只等五筒，三四筒能等二筒和五筒。","听口有几种和未见还有几张，都得数一遍。"],"hands":[["1s","2s","3s","7s","8s","9s","Z","Z","Z","7p","7p","4p","6p"],["8p","1p","3s","5s","1s","5s","9s","5p","4p","3p","2s","7s","6s"],["5p","5p","F","4p","B","2p","2s","B","7s","7p","6p","3p","6s","3p"]],"wall":["1p","2s","8p","9p","8s","F","F","9p","8s","3p","6s","5s","B","1p","4s","6p","9s","F","8s","9p","6p","Z","7s","1s","2p","2p","6s","3s","1s","4s","4s","8p","5p","2p","B","3s","8p","5s","9p","1p","7p","9s","4p","4s"]},{"rule":"KWX-T1","id":"S06","title":"清一色还做不做","objective":"数一数做清一色还得换几张，看看现成的顺子值不值得留。","references":["K03","K15","K19"],"dealer":0,"stageCount":3,"steps":[{"stage":1,"prompt":"筒子多，一二条要先拆吗？","tip":"摸到三条，一二条就能接成一组。","opponents":[{"seat":1,"discard":"B"},{"seat":2,"discard":"8s"}]},{"stage":2,"prompt":"三条接成一组，拆还是留？","tip":"试着数数，打一个一筒和打三条各等什么。","opponents":[{"seat":1,"discard":"6s"},{"seat":2,"discard":"F","light":true}]},{"stage":3,"prompt":"有人亮倒了，五筒能打吗？","tip":"先看摊开的牌等什么，再数自己的听口。","end":true}],"takeaways":["筒子多可以考虑清一色，先数还有几张异色牌。","现成的顺子拆了可能会缩听口，有人亮倒还要先看对方等什么。"],"hands":[["1p","1p","2p","3p","4p","5p","5p","5p","6p","7p","8p","1s","2s","B"],["B","F","2p","1s","3p","8p","4p","5s","3p","8p","F","6s","7p"],["1s","2s","3s","7s","8s","9s","Z","Z","Z","9p","9p","4p","6p"]],"wall":["2s","8s","3s","6s","F","5p","3s","4s","1s","3s","7s","1p","9p","5s","4p","9s","6p","8s","4s","6s","5s","2p","9p","4s","9s","F","1p","6s","2p","8s","3p","8p","7p","Z","B","7s","9s","6p","2s","5s","7s","7p","4s","B"]},{"rule":"KWX-T1","id":"S07","title":"要不要亮倒","objective":"同一手分别试试亮和不亮，看下一摸还能怎么打。","references":["K17","K18"],"dealer":1,"stageCount":2,"prelude":[{"seat":1,"discard":"5p"},{"seat":2,"discard":"5p"}],"steps":[{"stage":1,"prompt":"打白板就听，要不要亮倒？","tip":"白板打出去就听五筒。选中白板，再决定要不要亮。","light":true,"opponents":[{"seat":1,"discard":"2s"},{"seat":2,"discard":"3s"}]},{"stage":2,"prompt":"三筒来了，这手还可以改听吗？","tip":"没亮可以试试打六筒。亮了以后，这一摸不能拿来换手里的牌。","end":true}],"takeaways":["亮倒后手牌摊开，别人能看出你等哪张。","没亮还能换听口。亮倒怎么算分，要看你们这桌的约定。"],"hands":[["1p","2p","3p","7p","8p","9p","1s","2s","3s","7s","7s","4p","6p"],["5p","1p","6s","F","F","8s","9p","B","6p","1s","2s","4s","4s","5p"],["Z","9p","4p","4s","6p","8p","2p","9s","9s","F","3p","2p","8p"]],"wall":["5p","B","2s","3s","3p","3s","Z","6s","1s","5s","7p","5s","B","B","3s","6s","8s","8s","5s","2s","3p","7p","2p","1p","9p","9s","Z","5p","1s","Z","6s","8s","8p","1p","6p","5s","4s","7p","7s","9s","4p","4p","F","7s"]},{"rule":"KWX-T1","id":"S08","title":"追胡还是防炮","objective":"看清亮家等哪张，再决定要不要为了听牌打出去。","references":["K19","K21"],"dealer":2,"stageCount":2,"prelude":[{"seat":2,"discard":"B"},{"seat":0,"discard":"1p"},{"seat":1,"discard":"8s"},{"seat":2,"discard":"F"},{"seat":0,"discard":"7s"},{"seat":1,"discard":"2p"},{"seat":2,"discard":"B","light":true}],"steps":[{"stage":1,"prompt":"摸到五筒，打出去会怎样？","tip":"看看亮家面前的四六筒，再看你手上的四五条。","opponents":[{"seat":1,"discard":"2s"},{"seat":2,"discard":"9s"}]},{"stage":2,"prompt":"六条来了，手里的五筒能打了吗？","tip":"亮家的手牌还在桌上。先看看它的听口有没有变。","end":true}],"takeaways":["先对照亮家摊开的牌，再决定要不要追听。","避开这一家的听口以后，还要留意另一家的暗手。"],"hands":[["1p","2p","3p","7p","8p","9p","1s","2s","3s","7s","7s","4s","5s"],["8p","2s","3p","4p","B","2p","B","5p","6s","4s","7p","4p","5s"],["1s","2s","3s","7s","8s","9s","Z","Z","Z","9p","9p","4p","6p","B"]],"wall":["1p","8s","F","7s","2p","B","5p","2s","9s","6s","Z","5s","6s","9s","8s","9p","3s","4s","5s","1p","8p","5p","6s","8p","4s","6p","6p","3p","4p","9s","8s","5p","F","2p","6p","7p","1s","F","1p","7p","3p","3s","F","1s"]}];
+const TILES = Object.freeze([
+  ...Array.from({ length: 9 }, (_, i) => (i + 1) + 'p'),
+  ...Array.from({ length: 9 }, (_, i) => (i + 1) + 's'),
+  'Z', 'F', 'B',
+]);
+const makeDeck = () => TILES.flatMap(tile => Array(4).fill(tile));
+const tileName = tile => ({ Z: '红中', F: '发财', B: '白板' })[tile]
+  ?? tile[0] + (tile[1] === 'p' ? '筒' : '条');
+
+function countTiles(tiles) {
+  const counts = Array(21).fill(0);
+  for (const tile of tiles) {
+    const index = TILES.indexOf(tile);
+    if (index === -1 || ++counts[index] > 4) throw new Error('非法牌张或超过四张：' + tile);
+  }
+  return counts;
+}
+
+function meldTiles(meld) {
+  return Array(meld.kind === 'pong' ? 3 : 4).fill(meld.tile);
+}
+
+
+function setup(hand, melds, sizes) {
+  const own = countTiles(melds.flatMap(meldTiles));
+  const counts = countTiles(hand);
+  if (melds.length > 4 || !sizes.includes(hand.length + 3 * melds.length)
+      || own.some((n, i) => n + counts[i] > 4)) throw new Error('非法暗手或副露数量');
+  return { counts, own, groups: 4 - melds.length };
+}
+
+function* splitGroups(counts, sequenceStart = -1) {
+  const i = counts.findIndex(n => n > 0);
+  if (i < 0) {
+    yield [];
+    return;
+  }
+  // 同一位置的刻子先于顺子，避免按两种顺序重复输出同一拆解。
+  if (counts[i] >= 3 && i !== sequenceStart) {
+    const next = counts.slice();
+    next[i] -= 3;
+    for (const rest of splitGroups(next)) yield [[TILES[i], TILES[i], TILES[i]], ...rest];
+  }
+  if (i < 18 && i % 9 < 7 && counts[i + 1] && counts[i + 2]) {
+    const next = counts.slice();
+    for (let j = i; j < i + 3; j++) next[j]--;
+    for (const rest of splitGroups(next, i)) yield [TILES.slice(i, i + 3), ...rest];
+  }
+}
+
+function* winShapes(counts, groups) {
+  if (groups === 4 && counts.every(n => n % 2 === 0)) yield { type: 'sevenPairs' };
+  for (let i = 0; i < 21; i++) {
+    if (counts[i] < 2) continue;
+    const rest = counts.slice();
+    rest[i] -= 2;
+    for (const melds of splitGroups(rest)) yield { type: 'standard', pair: TILES[i], melds };
+  }
+}
+
+function winningShapes(hand, melds = []) {
+  const { counts, groups } = setup(hand, melds, [14]);
+  return [...winShapes(counts, groups)];
+}
+
+function isWin(hand, melds = []) {
+  const { counts, groups } = setup(hand, melds, [14]);
+  return !winShapes(counts, groups).next().done;
+}
+
+function waits(hand, melds = []) {
+  const { counts, own, groups } = setup(hand, melds, [13]);
+  return TILES.filter((_, i) => {
+    if (counts[i] + own[i] >= 4) return false;
+    const next = counts.slice();
+    next[i]++;
+    return !winShapes(next, groups).next().done;
+  });
+}
+
+// 每段枚举目标形状的缺牌数，再分配全手所需的面子和将。
+// 从左向右时，一张牌仅受此前两处开始的顺子、自己的刻子及将影响。
+const segmentCache = new Map();
+function segmentCosts(hand, own) {
+  const key = hand.join('') + '/' + own.join('');
+  if (segmentCache.has(key)) return segmentCache.get(key);
+  const memo = new Map();
+  function visit(i, prior, older, groups, pair) {
+    if (i === hand.length) return groups === 0 && pair === 0 ? 0 : Infinity;
+    const key = i + 10 * (prior + 5 * (older + 5 * (groups + 5 * pair)));
+    if (memo.has(key)) return memo.get(key);
+    let best = Infinity;
+    const maxStarts = hand.length === 9 && i <= 6 ? groups : 0;
+    for (let start = 0; start <= maxStarts; start++) {
+      for (let triplet = 0; triplet <= Math.min(1, groups - start); triplet++) {
+        for (let usePair = 0; usePair <= pair; usePair++) {
+          const count = prior + older + start + 3 * triplet + 2 * usePair;
+          if (count + own[i] > 4) continue;
+          best = Math.min(best, Math.max(0, count - hand[i])
+            + visit(i + 1, start, prior, groups - start - triplet, pair - usePair));
+        }
+      }
+    }
+    memo.set(key, best);
+    return best;
+  }
+  const costs = Array.from({ length: 5 }, (_, g) => [visit(0, 0, 0, g, 0), visit(0, 0, 0, g, 1)]);
+  if (segmentCache.size >= 4096) segmentCache.clear();
+  segmentCache.set(key, costs);
+  return costs;
+}
+
+function standardMissing(counts, own, groups) {
+  const costs = [[0, 9], [9, 18], [18, 21]]
+    .map(([start, end]) => segmentCosts(counts.slice(start, end), own.slice(start, end)));
+  let standard = Infinity;
+  for (let p = 0; p <= groups; p++) {
+    for (let s = 0; s <= groups - p; s++) {
+      const z = groups - p - s;
+      const parts = [costs[0][p], costs[1][s], costs[2][z]];
+      for (let pair = 0; pair < 3; pair++) {
+        standard = Math.min(standard, parts.reduce((sum, part, i) => sum + part[Number(i === pair)], 0));
+      }
+    }
+  }
+  return standard;
+}
+
+function sevenPairsMissing(counts) {
+  // 同种第一对的缺牌数不大于第二对，可直接取最小的七项。
+  const pairCosts = counts.flatMap(n => [Math.max(0, 2 - n), Math.min(2, 4 - n)]);
+  pairCosts.sort((a, b) => a - b);
+  return pairCosts.slice(0, 7).reduce((sum, n) => sum + n, 0);
+}
+
+function distance(counts, own, groups) {
+  const standard = standardMissing(counts, own, groups);
+  return (groups === 4 ? Math.min(standard, sevenPairsMissing(counts)) : standard) - 1;
+}
+
+function routeDistances(hand, melds = []) {
+  const { counts, own, groups } = setup(hand, melds, [13, 14]);
+  return {
+    standard: standardMissing(counts, own, groups) - 1,
+    sevenPairs: groups === 4 ? sevenPairsMissing(counts) - 1 : null,
+  };
+}
+
+function shanten(hand, melds = []) {
+  const { counts, own, groups } = setup(hand, melds, [13, 14]);
+  return distance(counts, own, groups);
+}
+
+// known 包含自己的暗手、副露以及公开牌，且各实体只统计一次。
+function effectiveTiles(hand, melds = [], known = [...hand, ...melds.flatMap(meldTiles)]) {
+  const { counts, own, groups } = setup(hand, melds, [13]);
+  const seen = countTiles(known);
+  if (seen.some((n, i) => n < counts[i] + own[i])) throw new Error('可见牌遗漏自身牌');
+  const base = distance(counts, own, groups);
+  const tiles = [];
+  for (let i = 0; i < 21; i++) {
+    if (counts[i] + own[i] === 4) continue;
+    const next = counts.slice();
+    next[i]++;
+    if (distance(next, own, groups) < base) tiles.push({ tile: TILES[i], unseen: 4 - seen[i] });
+  }
+  return { shanten: base, tiles, unseen: tiles.reduce((sum, item) => sum + item.unseen, 0) };
+}
+
+
+const seats = [0, 1, 2];
+const nextSeat = player => (player + 1) % 3;
+const copies = (hand, tile) => hand.filter(t => t === tile).length;
+const remove = (hand, tile) => hand.splice(hand.indexOf(tile), 1);
+const meldKinds = ['pong', 'openKong', 'closedKong', 'addedKong'];
+
+function validateState(state) {
+  const { players, wall, turn, phase, drawn, pending, result } = state;
+  if (state.rule !== 'KWX-T1' || !seats.includes(turn) || !seats.includes(state.dealer)
+      || players.length !== 3 || !['draw', 'act', 'afterPong', 'replacement', 'claim', 'ended'].includes(phase)) {
+    throw new Error('牌局阶段非法');
+  }
+  const extraTile = ['act', 'afterPong'].includes(phase) || pending?.kind === 'robKong';
+  for (const [seat, player] of players.entries()) {
+    const extra = (seat === turn && extraTile) || (phase === 'ended' && result?.winner === seat);
+    if (player.melds.length > 4 || player.hand.length + 3 * player.melds.length !== 13 + Number(extra)
+        || player.melds.some(meld => !meldKinds.includes(meld.kind))
+        || typeof player.lit !== 'boolean' || typeof player.passedHu !== 'boolean') {
+      throw new Error('暗手张数或副露非法');
+    }
+  }
+  if (countTiles([...wall, ...players.flatMap(p => [...p.hand, ...p.river, ...p.melds.flatMap(meldTiles)])])
+    .some(n => n !== 4)) throw new Error('84 张牌守恒失败');
+  if ((phase === 'claim') !== Boolean(pending) || (phase === 'ended') !== Boolean(result)
+      || (drawn !== null && (phase !== 'act' || !players[turn].hand.includes(drawn)))
+      || (phase === 'act' && players[turn].lit && drawn === null)
+      || (['draw', 'replacement'].includes(phase) && !wall.length)) throw new Error('待处理状态非法');
+  if (pending) {
+    const source = players[turn];
+    if (pending.player !== turn || !TILES.includes(pending.tile)
+        || !['discard', 'robKong'].includes(pending.kind)
+        || (pending.kind === 'discard' && source.river.at(-1) !== pending.tile)
+        || (pending.kind === 'robKong' && (!source.hand.includes(pending.tile)
+          || !source.melds.some(m => m.kind === 'pong' && m.tile === pending.tile)))
+        || pending.responses.length !== 3 || pending.responses[turn] !== null
+        || pending.responses.some(reply => ![null, 'pass', 'hu', 'pong', 'openKong'].includes(reply))) {
+      throw new Error('待认领牌非法');
+    }
+  }
+  if (result) {
+    if (result.type === 'draw') {
+      if (wall.length || result.winner !== null) throw new Error('流局状态非法');
+    } else {
+      const winner = players[result.winner];
+      if (!['selfHu', 'discardHu', 'robKongHu'].includes(result.type) || !winner
+          || !winner.hand.includes(result.tile) || !isWin(winner.hand, winner.melds)) {
+        throw new Error('胡牌结果非法');
+      }
+    }
+  }
+  return state;
+}
+
+// 牌序含全部实体牌。庄家先拿14张，随后两家各13张，余下按序入墙。
+function deal(deck, dealer = 0) {
+  if (!seats.includes(dealer) || countTiles(deck).some(n => n !== 4)) throw new Error('发牌需要完整84张');
+  const wall = deck.slice();
+  const players = [];
+  for (let offset = 0; offset < 3; offset++) {
+    players[(dealer + offset) % 3] = {
+      hand: wall.splice(0, offset === 0 ? 14 : 13), river: [], melds: [], lit: false, passedHu: false,
+    };
+  }
+  return validateState({ rule: 'KWX-T1', players, wall, dealer, turn: dealer,
+    phase: 'act', drawn: null, pending: null, result: null });
+}
+
+function legalActions(state, player) {
+  const { phase, turn, wall, drawn, pending } = state;
+  const own = state.players[player];
+  if (!own || phase === 'ended') return [];
+  if (phase === 'claim') {
+    if (player === turn || pending.responses[player] !== null) return [];
+    const { tile, kind } = pending;
+    const actions = [{ type: 'pass' }];
+    if (!own.passedHu && isWin([...own.hand, tile], own.melds)) actions.push({ type: 'hu' });
+    if (kind === 'discard' && !own.lit && own.melds.length < 4) {
+      const held = copies(own.hand, tile);
+      if (held >= 2) actions.push({ type: 'pong' });
+      if (held === 3 && wall.length) actions.push({ type: 'openKong' });
+    }
+    return actions;
+  }
+  if (turn !== player) return [];
+  if (phase === 'draw' || phase === 'replacement') return [{ type: 'draw' }];
+  const unique = [...new Set(own.hand)];
+  const actions = (own.lit ? [drawn] : unique).map(tile => ({ type: 'discard', tile }));
+  if (phase === 'afterPong') return actions;
+  if (isWin(own.hand, own.melds)) actions.push({ type: 'hu' });
+  if (own.lit) return actions;
+  for (const tile of unique) {
+    if (waits(without(own.hand, tile), own.melds).length) actions.push({ type: 'light', tile });
+    if (wall.length && copies(own.hand, tile) === 4) actions.push({ type: 'closedKong', tile });
+    if (wall.length && own.melds.some(m => m.kind === 'pong' && m.tile === tile)) {
+      actions.push({ type: 'addedKong', tile });
+    }
+  }
+  return actions;
+}
+
+function without(hand, tile) {
+  const rest = hand.slice();
+  remove(rest, tile);
+  return rest;
+}
+
+function claimWindow(state, kind, tile) {
+  state.phase = 'claim';
+  state.drawn = null;
+  state.pending = { kind, tile, player: state.turn, responses: [null, null, null] };
+}
+
+function finish(state, type, winner, tile, from) {
+  state.phase = 'ended';
+  state.drawn = null;
+  state.pending = null;
+  state.result = { type, winner, tile, from };
+}
+
+function resolve(state) {
+  const { kind, player, tile, responses } = state.pending;
+  const order = [nextSeat(player), (player + 2) % 3];
+  if (order.some(seat => responses[seat] === null)) return;
+  const source = state.players[player];
+  state.pending = null;
+  const winner = order.find(seat => responses[seat] === 'hu');
+  if (winner !== undefined) {
+    if (kind === 'discard') source.river.pop();
+    else remove(source.hand, tile);
+    state.players[winner].hand.push(tile);
+    finish(state, kind === 'discard' ? 'discardHu' : 'robKongHu', winner, tile, player);
+    return;
+  }
+  if (kind === 'robKong') {
+    remove(source.hand, tile);
+    source.melds.find(m => m.kind === 'pong' && m.tile === tile).kind = 'addedKong';
+    state.phase = 'replacement';
+    return;
+  }
+  const taker = order.find(seat => ['pong', 'openKong'].includes(responses[seat]));
+  if (taker === undefined) {
+    state.turn = nextSeat(player);
+    if (state.wall.length) state.phase = 'draw';
+    else finish(state, 'draw', null, null, null);
+    return;
+  }
+  const claim = responses[taker];
+  const recipient = state.players[taker];
+  source.river.pop();
+  const count = claim === 'pong' ? 2 : 3;
+  for (let i = 0; i < count; i++) remove(recipient.hand, tile);
+  recipient.melds.push({ kind: claim, tile, from: player });
+  state.turn = taker;
+  state.phase = claim === 'pong' ? 'afterPong' : 'replacement';
+}
+
+function transition(state, player, action) {
+  const choices = legalActions(state, player);
+  if (!choices.some(choice => choice.type === action.type && choice.tile === action.tile)) {
+    throw new Error('当前不能执行此动作');
+  }
+  const next = JSON.parse(JSON.stringify(state));
+  const own = next.players[player];
+  const { type, tile } = action;
+  if (state.phase === 'claim') {
+    if (type !== 'hu' && choices.some(choice => choice.type === 'hu')) own.passedHu = true;
+    next.pending.responses[player] = type;
+    resolve(next);
+  } else if (type === 'draw') {
+    const drawn = state.phase === 'replacement' ? next.wall.pop() : next.wall.shift();
+    own.hand.push(drawn);
+    own.passedHu = false;
+    next.drawn = drawn;
+    next.phase = 'act';
+  } else if (type === 'discard' || type === 'light') {
+    remove(own.hand, tile);
+    own.river.push(tile);
+    if (type === 'light') own.lit = true;
+    claimWindow(next, 'discard', tile);
+  } else if (type === 'closedKong') {
+    for (let i = 0; i < 4; i++) remove(own.hand, tile);
+    own.melds.push({ kind: type, tile, from: null });
+    next.phase = 'replacement';
+    next.drawn = null;
+  } else if (type === 'addedKong') {
+    claimWindow(next, 'robKong', tile);
+  } else {
+    finish(next, 'selfHu', player, state.drawn, null);
+    // 起手即胡时没有单独的摸牌。
+    next.result.tile = state.drawn ?? own.hand.at(-1);
+  }
+  return validateState(next);
+}
+
+function playerView(state, seat) {
+  const { turn, phase, drawn, pending } = state;
+  return {
+    dealer: state.dealer, turn, phase, wallCount: state.wall.length,
+    drawn: seat === turn ? drawn : null, result: state.result ? { ...state.result } : null,
+    pending: pending ? { kind: pending.kind, tile: pending.tile, player: pending.player } : null,
+    players: state.players.map((player, index) => {
+      let hand = null;
+      if (index === seat || player.lit || index === state.result?.winner) hand = player.hand.slice();
+      if (hand && index !== seat && index === turn && phase === 'act' && drawn !== null) remove(hand, drawn);
+      if (hand && index !== seat && pending?.kind === 'robKong' && pending.player === index) remove(hand, pending.tile);
+      return {
+        hand, handCount: player.hand.length, lit: player.lit, river: player.river.slice(),
+        melds: player.melds.map(m => index !== seat && m.kind === 'closedKong' ? { kind: m.kind } : { ...m }),
+      };
+    }),
+  };
+}
+
+function knownTiles(view) {
+  const tiles = view.players.flatMap(p => [
+    ...(p.hand ?? []), ...p.river, ...p.melds.filter(m => m.tile).flatMap(meldTiles),
+  ]);
+  if (view.pending?.kind === 'robKong' && view.players[view.pending.player].hand === null) {
+    tiles.push(view.pending.tile);
+  }
+  return tiles;
+}
+
+
+function cut(hand, tile) {
+  const copy = hand.slice();
+  copy.splice(copy.indexOf(tile), 1);
+  return copy;
+}
+
+function patterns(hand) {
+  const counts = countTiles(hand);
+  const groups = [];
+  const pairs = [];
+  const shapes = [];
+  for (let i = 0; i < TILES.length; i++) {
+    const tile = TILES[i];
+    if (counts[i] >= 3) groups.push({ kind: '刻子', tiles: [tile, tile, tile] });
+    if (counts[i] >= 2) pairs.push({ kind: '对子', tiles: [tile, tile] });
+    if (!counts[i] || i >= 18) continue;
+    const rank = i % 9;
+    if (rank <= 6 && counts[i + 1] && counts[i + 2]) {
+      groups.push({ kind: '顺子', tiles: TILES.slice(i, i + 3) });
+    }
+    if (rank <= 7 && counts[i + 1]) {
+      shapes.push({ kind: rank === 0 || rank === 7 ? '边搭' : '两面搭', tiles: TILES.slice(i, i + 2) });
+    }
+    if (rank <= 6 && counts[i + 2]) shapes.push({ kind: '嵌搭', tiles: [tile, TILES[i + 2]] });
+  }
+  return [...groups, ...pairs, ...shapes];
+}
+
+function shapeChanges(hand, tile) {
+  const after = patterns(cut(hand, tile));
+  const before = patterns(hand);
+  const keys = new Set(after.map(p => p.tiles.join(',')));
+  const lost = before.filter(p => !keys.has(p.tiles.join(',')));
+  const related = new Set(lost.flatMap(p => p.tiles));
+  const remaining = cut(hand, tile);
+  const kept = [];
+  const pairs = after.filter(pattern => pattern.kind === '对子');
+  // 唯一的对子优先作为候选将展示。完整组另用剩余的实体牌。
+  const representative = pairs.length === 1 ? [...pairs, ...after.filter(pattern => pattern !== pairs[0])] : after;
+  for (const pattern of representative) {
+    if (pattern.tiles.length === 2 && pattern.kind !== '对子') continue;
+    const rest = remaining.slice();
+    if (pattern.tiles.every(t => {
+      const index = rest.indexOf(t);
+      if (index < 0) return false;
+      rest.splice(index, 1);
+      return true;
+    })) {
+      kept.push(pattern);
+      remaining.splice(0, remaining.length, ...rest);
+    }
+  }
+  const partial = after.filter(p => p.kind.endsWith('搭'));
+  const relevant = partial.find(p => p.tiles.every(t => related.has(t)));
+  if (relevant) kept.splice(Math.min(2, kept.length), 0, relevant);
+  else kept.push(...partial.filter(p => p.tiles.every(t => remaining.includes(t))));
+  return { lost, kept };
+}
+
+// 所有比较使用同一决策时点的已知牌。舍牌从手中进河，已知总数不变。
+function compareDiscards(view, allowed = [...new Set(view.players[0].hand)]) {
+  const { hand, melds } = view.players[0];
+  const known = knownTiles(view);
+  const exposed = view.players.flatMap((player, seat) => seat && player.lit && player.hand
+    ? [{ seat, tiles: waits(player.hand, player.melds) }] : []);
+  return allowed.map(tile => {
+    const rest = cut(hand, tile);
+    const stats = effectiveTiles(rest, melds, known);
+    const threats = exposed.map(opponent => ({ ...opponent, hits: opponent.tiles.includes(tile) }));
+    return { tile, ...stats, threats, liveKinds: stats.tiles.filter(t => t.unseen > 0).length };
+  }).sort((a, b) => a.shanten - b.shanten || b.unseen - a.unseen
+    || b.liveKinds - a.liveKinds || TILES.indexOf(a.tile) - TILES.indexOf(b.tile));
+}
+
+function evaluateDiscard(view, chosen, comparison = compareDiscards(view)) {
+  const { hand, melds } = view.players[0];
+  const stats = comparison.find(candidate => candidate.tile === chosen);
+  const best = comparison[0].shanten;
+  const peers = comparison.filter(candidate => candidate.shanten === stats.shanten && candidate.tile !== chosen);
+  const strongestPeer = peers.find(peer => peer.unseen !== stats.unseen) ?? peers[0];
+  const rest = cut(hand, chosen);
+  return {
+    ...stats, best, strongestPeer: strongestPeer ?? null,
+    comparison, changes: shapeChanges(hand, chosen), routes: routeDistances(rest, melds),
+    offSuit: [...rest, ...melds.map(meld => meld.tile)].filter(tile => !tile.endsWith('p')),
+  };
+}
+
+// 一向听的下一摸优先展示避开公开听口且仍有未见胡张的切法。
+function previewWaits(view, candidate) {
+  if (candidate.shanten !== 1) return [];
+  const { hand, melds } = view.players[0];
+  const rest = cut(hand, candidate.tile);
+  const seen = countTiles(knownTiles(view));
+  return candidate.tiles.filter(entry => entry.unseen > 0).map(entry => {
+    const drawn = rest.concat(entry.tile);
+    const best = [...new Set(drawn)].map(discard => {
+      const tiles = waits(cut(drawn, discard), melds).map(tile => {
+        const index = TILES.indexOf(tile);
+        return { tile, unseen: 4 - seen[index] - Number(tile === entry.tile) };
+      });
+      const liveKinds = tiles.filter(tile => tile.unseen > 0).length;
+      const hitsExposedWait = candidate.threats.some(threat => threat.tiles.includes(discard));
+      return { discard, tiles, liveKinds, hitsExposedWait, unseen: tiles.reduce((sum, tile) => sum + tile.unseen, 0) };
+    }).filter(candidate => candidate.tiles.length)
+      .sort((a, b) => Number(b.unseen > 0 && !b.hitsExposedWait) - Number(a.unseen > 0 && !a.hitsExposedWait)
+        || b.unseen - a.unseen || Number(a.hitsExposedWait) - Number(b.hitsExposedWait) || b.liveKinds - a.liveKinds)[0];
+    // 有效进张按结构定义，至少存在一种成听切法。
+    return { draw: entry.tile, copies: entry.unseen, ...best };
+  });
+}
+
+
+const learner = 0;
+const comparisons = new WeakMap();
+
+function startCourse(script) {
+  if (script.rule !== 'KWX-T1') throw new Error('剧本规则版本不符');
+  if (![0, 1, 2].includes(script.dealer) || script.hands.length !== 3
+      || script.hands.some((hand, seat) => hand.length !== (seat === script.dealer ? 14 : 13))
+      || script.steps.length === 0) throw new Error('课程需要完整的庄家与闲家配牌');
+  const ordered = [0, 1, 2].flatMap(offset => script.hands[(script.dealer + offset) % 3]);
+  const game = deal([...ordered, ...script.wall], script.dealer);
+  let session = { game, step: 0, scene: 'choose', feedback: null, events: [], trail: [],
+    opponentIndex: 0, route: null, analysisView: null, teachesPong: Boolean(script.teachesPong),
+    canDeclare: Boolean(script.steps[0].light) };
+  for (const [i, beat] of (script.prelude ?? []).entries()) {
+    const isClaimStart = i === script.prelude.length - 1 && Boolean(script.steps[0].claim);
+    session = playBeat(session, beat, isClaimStart);
+  }
+  if (script.steps[0].claim) {
+    if (session.scene !== 'claim') throw new Error('课程开局缺少认领机会');
+    return { ...session, initialView: playerView(session.game, learner) };
+  }
+  if (session.game.phase === 'draw') session = drawForLearner(session);
+  if (session.game.turn !== learner || session.game.phase !== 'act') throw new Error('课程开局轮次非法');
+  return { ...session, initialView: playerView(session.game, learner) };
+}
+
+function apply(session, seat, action) {
+  return { ...session, game: transition(session.game, seat, action) };
+}
+
+function record(session, event) {
+  return { ...session, events: [...session.events, event] };
+}
+
+function completeWin(session) {
+  const { winner, tile } = session.game.result;
+  return { ...record(session, { seat: winner, tile, type: winner === null ? 'drawEnd' : 'hu' }),
+    scene: 'complete', feedback: null };
+}
+
+function settleClaims(session, allowLearner = true, onBeat) {
+  let current = session;
+  while (current.game.phase === 'claim') {
+    const { player, responses } = current.game.pending;
+    const unresolved = [0, 1, 2].filter(seat => seat !== player && responses[seat] === null);
+    const seat = unresolved.find(seat => seat !== learner) ?? learner;
+    const choices = legalActions(current.game, seat);
+    const canWin = choices.some(a => a.type === 'hu');
+    const canPong = current.teachesPong && choices.some(a => a.type === 'pong');
+    if (allowLearner && seat === learner && (canWin || canPong)) return { ...current, scene: 'claim' };
+    current = apply(current, seat, { type: canWin && seat !== learner ? 'hu' : 'pass' });
+  }
+  if (current.game.result?.type === 'discardHu') {
+    const { winner: seat, from } = current.game.result;
+    onBeat?.({ type: 'hu', seat, from, view: playerView(current.game, learner) });
+  }
+  return current.game.result ? completeWin(current) : current;
+}
+
+function playBeat(session, { seat, discard, light }, allowLearner = true, onBeat) {
+  let next = session.game.phase === 'draw' ? apply(session, seat, { type: 'draw' }) : session;
+  if (next !== session && onBeat) onBeat({ type: 'draw', seat, view: playerView(next.game, learner) });
+  if (seat !== learner && legalActions(next.game, seat).some(a => a.type === 'hu')) {
+    return completeWin(apply(next, seat, { type: 'hu' }));
+  }
+  const type = light ? 'light' : 'discard';
+  const fromDraw = next.game.drawn === discard;
+  next = apply(next, seat, { type, tile: discard });
+  if (onBeat) onBeat({ type, seat, fromDraw, view: playerView(next.game, learner) });
+  return settleClaims(record(next, { seat, type, tile: discard }), allowLearner, onBeat);
+}
+
+function drawForLearner(session) {
+  const next = apply(session, learner, { type: 'draw' });
+  return record(next, { seat: learner, type: 'draw', tile: next.game.drawn });
+}
+
+function courseActions(session) {
+  const choices = legalActions(session.game, learner);
+  if (session.scene === 'choose') return choices.filter(a => ['discard', 'hu'].includes(a.type)
+    || (session.canDeclare && a.type === 'light'));
+  if (session.scene === 'claim') {
+    const types = session.teachesPong ? ['pass', 'hu', 'pong'] : ['pass', 'hu'];
+    return choices.filter(a => types.includes(a.type));
+  }
+  return [];
+}
+
+function chooseAction(session, action) {
+  if (!courseActions(session).some(a => a.type === action.type && a.tile === action.tile)) {
+    throw new Error('此教学节点没有该选项');
+  }
+  const next = apply(session, learner, action);
+  if (action.type === 'discard' || action.type === 'light') {
+    const view = playerView(session.game, learner);
+    const allowed = courseActions(session).filter(a => a.type === 'discard').map(a => a.tile);
+    if (!comparisons.has(session.game)) comparisons.set(session.game, compareDiscards(view, allowed));
+    const feedback = evaluateDiscard(view, action.tile, comparisons.get(session.game));
+    feedback.declared = action.type === 'light';
+    return { ...next, scene: 'feedback', events: [{ seat: learner, ...action }], route: 'discard',
+      analysisView: view, feedback, trail: [...session.trail, { type: action.type, tile: action.tile,
+        shanten: feedback.shanten, unseen: feedback.unseen, routes: feedback.routes,
+        tiles: feedback.tiles, threats: feedback.threats, offSuit: feedback.offSuit }] };
+  }
+  if (session.game.phase !== 'claim') return completeWin(next);
+  const tile = session.game.pending?.tile;
+  const response = { seat: learner, type: action.type, tile };
+  const withResponse = record({ ...next, trail: action.type === 'hu' ? session.trail
+    : [...session.trail, { type: action.type, tile }] }, response);
+  const settled = next.game.result ? completeWin(withResponse) : settleClaims(withResponse);
+  if (settled.game.result) return settled;
+  const own = settled.game.players[learner];
+  const postClaim = routeDistances(own.hand, own.melds);
+  const passedHu = !session.game.players[learner].passedHu && own.passedHu;
+  const passedWaits = passedHu ? effectiveTiles(own.hand, own.melds, knownTiles(playerView(settled.game, learner))) : null;
+  return { ...settled, scene: 'feedback', analysisView: null, route: session.route ?? action.type,
+    feedback: { response: action.type, tile, routes: postClaim, passedHu, passedWaits } };
+}
+
+function advanceCourse(script, session, onBeat) {
+  if (session.scene !== 'feedback') throw new Error('请先完成当前选择');
+  const step = script.steps[session.step];
+  let next = settleClaims(session, true, onBeat);
+  if (next.scene !== 'feedback') return next;
+  const beats = step.opponents ?? [];
+  for (let i = next.opponentIndex; i < beats.length; i++) {
+    const beat = beats[i];
+    next = playBeat(next, beat, true, onBeat);
+    if (next.scene === 'claim' && beat.claimStep !== undefined) {
+      return { ...next, step: beat.claimStep, opponentIndex: 0, route: null,
+        canDeclare: false, feedback: null, analysisView: null };
+    }
+    next = { ...next, opponentIndex: i + 1 };
+    if (next.scene !== 'feedback') return next;
+  }
+  const route = step.routes?.[session.route] ?? { step: step.end ? null : session.step + 1 };
+  if (route.step === null || route.step === script.steps.length) return { ...next, scene: 'complete' };
+  if (route.draw !== false) {
+    next = drawForLearner(next);
+    if (onBeat) onBeat({ type: 'draw', seat: learner, view: playerView(next.game, learner) });
+  }
+  return {
+    ...next, step: route.step, scene: 'choose', opponentIndex: 0, feedback: null,
+    route: null, analysisView: null, canDeclare: Boolean(script.steps[route.step].light),
+  };
+}
+
+function comparisonDetail(session, tile) {
+  const { analysisView, feedback } = session;
+  if (!analysisView || !feedback.comparison.some(candidate => candidate.tile === tile)) return null;
+  const detail = evaluateDiscard(analysisView, tile, feedback.comparison);
+  return { ...detail, nextWaits: previewWaits(analysisView, detail) };
+}
+
+function courseView(session) {
+  const view = playerView(session.game, learner);
+  const own = view.players[learner];
+  return {
+    ...view, step: session.step, scene: session.scene, feedback: session.feedback, events: session.events,
+    initialView: session.initialView ?? null, trail: session.trail, actions: courseActions(session), routes: routeDistances(own.hand, own.melds),
+    shapes: session.game.result?.winner === learner ? winningShapes(own.hand, own.melds) : [],
+  };
+}
+
+// 自绘矢量牌面。圆点与竹节数量直接对应牌值。
+const corners = [[10, 12], [26, 12], [10, 36], [26, 36]];
+const grid = (xs, ys) => ys.flatMap(y => xs.map(x => [x, y]));
+const dots = [
+  [], [[18, 24]], [[18, 13], [18, 35]], [[9, 11], [18, 24], [27, 37]], corners,
+  [...corners, [18, 24]], grid([10, 26], [10, 24, 38]),
+  [[9, 8], [18, 14], [27, 20], ...grid([10, 26], [29, 40])],
+  grid([10, 26], [8, 19, 29, 40]), grid([8, 18, 28], [10, 24, 38]),
+];
+const bamboo = [
+  [], [], [[18, 13], [18, 35]], [[18, 9], [9, 32], [27, 32]], corners,
+  [...corners, [18, 24]], grid([8, 18, 28], [12, 35]),
+  [[18, 8], ...grid([8, 18, 28], [23, 38])],
+  grid([7, 15, 22, 29], [13, 34]),
+  grid([8, 18, 28], [9, 24, 39]),
+];
+
+function tileArt(tile) {
+  const rank = Number(tile[0]);
+  let marks;
+  if (tile === 'B') {
+    marks = '<rect x="7" y="8" width="22" height="32" rx="2" fill="none" stroke="#254d79" stroke-width="2.7"/><rect x="10.5" y="11.5" width="15" height="25" rx="1" fill="none" stroke="#5b84a7" stroke-width="1"/>';
+  } else if (tile === 'Z' || tile === 'F') {
+    marks = `<text x="18" y="34" text-anchor="middle" font-size="27" font-weight="800" fill="${tile === 'Z' ? '#a22e24' : '#23583e'}">${tile === 'Z' ? '中' : '發'}</text>`;
+  } else if (tile === '1s') {
+    marks = '<path d="M10 40h17M17 37l3-8m2 9l3-8" fill="none" stroke="#275e43" stroke-width="1.8"/><path d="M8 34c4-9 4-16 11-20 6-4 10 0 10 5-1 6-5 11-12 13l-10 7 3-8z" fill="#236247"/><path d="M14 29c5-3 11-5 12-10-5 0-8 2-12 10z" fill="#71a477"/><circle cx="25" cy="16" r="1" fill="#fffaf0"/><path d="M28 17l5 2-5 2M21 13l3-5 2 6" fill="#ad392b"/>';
+  } else if (tile.endsWith('p')) {
+    marks = dots[rank].map(([x, y], i) => {
+      const radius = rank === 1 ? 10.5 : rank <= 5 ? 5.4 : 4;
+      const color = rank === 1 || (rank === 5 && i === 4) || (rank === 7 && i < 3)
+        ? '#a42e25' : (i + rank) % 2 ? '#276248' : '#2d5275';
+      return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${color}"/><circle cx="${x}" cy="${y}" r="${radius * .51}" fill="none" stroke="#fffaf0" stroke-width="${rank === 1 ? 1.8 : 1}"/>`;
+    }).join('');
+  } else {
+    marks = bamboo[rank].map(([x, y], i) => {
+      const color = (rank === 3 && i === 0) || (rank === 5 && i === 4) || (rank === 7 && i === 0)
+        ? '#a93229' : '#275e43';
+      return `<path d="M${x} ${y - 4}v8" stroke="${color}" stroke-width="4" stroke-linecap="round"/><path d="M${x - 2} ${y}h4" stroke="#fffaf0" stroke-width=".8"/>`;
+    }).join('');
+  }
+  return `<svg class="tile-art" viewBox="0 0 36 48" aria-hidden="true" focusable="false">${marks}</svg>`;
+}
+
+// 桌面坐标以玩家近侧为 y=0，z 为离开桌面的高度。
+// 所有桌边、牌墙、手牌和弃牌使用同一个针孔相机投影。
+const S02_CAMERA = { x: 50, y: -80, z: 80, focal: 390, centerX: 180, centerY: 230 };
+const S02_FORWARD = { y: 0.852, z: -0.524 };
+const S02_UP = { y: 0.524, z: 0.852 };
+
+function s02Project([x, y, z]) {
+  const relativeY = y - S02_CAMERA.y;
+  const relativeZ = z - S02_CAMERA.z;
+  const depth = relativeY * S02_FORWARD.y + relativeZ * S02_FORWARD.z;
+  return [
+    S02_CAMERA.centerX + S02_CAMERA.focal * (x - S02_CAMERA.x) / depth,
+    S02_CAMERA.centerY - S02_CAMERA.focal * (relativeY * S02_UP.y + relativeZ * S02_UP.z) / depth,
+  ];
+}
+
+function s02Polygon(points, className) {
+  return `<polygon class="${className}" points="${points.map(point => s02Project(point).map(n => n.toFixed(2)).join(',')).join(' ')}"/>`;
+}
+
+// 每副牌从持牌人的左边开始排，每排六张。
+function s02RiverPosition(seat, index) {
+  const row = Math.floor(index / 6);
+  const column = index % 6;
+  if (seat === 0) return { origin: [30 + column * 6.1, 20 + row * 8, 1.2], right: [5.4, 0, 0], up: [0, 7, 0], row };
+  if (seat === 2) return { origin: [23 + row * 8, 61.9 - column * 6.1, 1.2], right: [0, -5.4, 0], up: [7, 0, 0], row };
+  return { origin: [77 - row * 8, 33.1 + column * 6.1, 1.2], right: [0, 5.4, 0], up: [-7, 0, 0], row };
+}
+
+const s02Add = (a, b) => a.map((value, index) => value + b[index]);
+
+// 牌面图案沿同一组空间基向量投影。牌面本身使用四角透视投影。
+function s02FlatTile(tile, placement, className, attributes = '') {
+  const { origin, right, up } = placement;
+  const topLeft = s02Add(origin, up);
+  const topRight = s02Add(topLeft, right);
+  const bottomRight = s02Add(origin, right);
+  const corners = [topLeft, topRight, bottomRight, origin];
+  const bottom = corners.map(([x, y]) => [x, y, 0]);
+  const [p0, p1, , p3] = corners.map(s02Project);
+  const artwork = tileArt(tile).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const matrix = [(p1[0] - p0[0]) / 36, (p1[1] - p0[1]) / 36,
+    (p3[0] - p0[0]) / 48, (p3[1] - p0[1]) / 48, p0[0], p0[1]];
+  return `<g class="${className}" role="img" aria-label="${tileName(tile)}" ${attributes}>
+    ${s02Polygon([origin, bottomRight, bottom[2], bottom[3]], 's02-tile-side')}
+    ${s02Polygon(corners, 's02-tile-face')}
+    <g transform="matrix(${matrix.map(n => n.toFixed(5)).join(' ')})">${artwork}</g>
+  </g>`;
+}
+
+function s02StandingTile(x, y, seat, attributes = '') {
+  const width = 4.6;
+  const height = 8.2;
+  const thickness = 2.3;
+  const inner = seat === 2 ? x + thickness : x - thickness;
+  const a = [x, y, 0], b = [x, y + width, 0];
+  const c = [x, y + width, height], d = [x, y, height];
+  const e = [inner, y, 0], f = [inner, y + width, 0];
+  const g = [inner, y + width, height], h = [inner, y, height];
+  return `<g class="s02-back" ${attributes}>
+    ${s02Polygon([a, e, h, d], 's02-back-side')}
+    ${s02Polygon([e, f, g, h], 's02-back-face')}
+    ${s02Polygon([d, c, g, h], 's02-back-top')}
+  </g>`;
+}
+
+function s02WallStack(index, wallCount) {
+  // 前十六墩在远侧，其余沿右侧向玩家延伸。
+  const far = index < 16;
+  const x = far ? 9 + index * 5.1 : 88;
+  const y = far ? 94 : 87 - (index - 16) * 5.1;
+  const right = far ? [4.8, 0, 0] : [0, -4.8, 0];
+  const up = far ? [0, 3, 0] : [-3, 0, 0];
+  const count = Math.min(2, wallCount - index * 2);
+  const piece = level => {
+    const origin = [x, y, level * 2.5];
+    const end = s02Add(origin, right);
+    const top = s02Add(origin, [0, 0, 2.4]);
+    const topEnd = s02Add(end, [0, 0, 2.4]);
+    return `<g data-s02-wall-piece>${s02Polygon([origin, end, topEnd, top], 's02-wall-front')
+      + s02Polygon([top, topEnd, s02Add(topEnd, up), s02Add(top, up)], 's02-wall-top')}</g>`;
+  };
+  return `<g class="s02-wall-tile" data-s02-wall>${Array.from({ length: count }, (_, level) => piece(level)).join('')}</g>`;
+}
+
+function s02MeldPosition(seat, meldIndex, tileIndex) {
+  const offset = meldIndex * 4 + tileIndex;
+  if (seat === 0) return { origin: [74 + (tileIndex - meldIndex * 4) * 5.6, 12, 1.2], right: [5.4, 0, 0], up: [0, 7, 0] };
+  if (seat === 2) return { origin: [13, 72 - offset * 5.6, 1.2], right: [0, -5.4, 0], up: [7, 0, 0] };
+  return { origin: [87, 18 + offset * 5.6, 1.2], right: [0, 5.4, 0], up: [-7, 0, 0] };
+}
+
+function s02OpenPosition(seat, index, separated) {
+  const shift = separated ? 2 : 0;
+  if (seat === 0) return { origin: [9.5 + index * 5.75 + shift, 4, 1.2], right: [5.2, 0, 0], up: [0, 7, 0] };
+  if (seat === 2) return { origin: [5, 83.5 - index * 5.15 - shift, 1.2], right: [0, -4.7, 0], up: [7, 0, 0] };
+  return { origin: [95, 25.5 + index * 5.15 + shift, 1.2], right: [0, 4.7, 0], up: [-7, 0, 0] };
+}
+
+function s02OwnTile(tile, x, drawn, selected, playable, index, arrived, won) {
+  const corners = [[x, 4, 8.2], [x + 5.2, 4, 8.2], [x + 5.2, 4, 0], [x, 4, 0]].map(s02Project);
+  const topBack = [[x, 6.3, 8.2], [x + 5.2, 6.3, 8.2]].map(s02Project);
+  const bottomBack = s02Project([x + 5.2, 6.3, 0]);
+  const outline = [...corners, ...topBack, bottomBack];
+  const minX = Math.min(...outline.map(p => p[0]));
+  const maxX = Math.max(...outline.map(p => p[0]));
+  const minY = Math.min(...outline.map(p => p[1]));
+  const maxY = Math.max(...outline.map(p => p[1]));
+  const tag = playable ? 'button' : 'span';
+  const width = maxX - minX;
+  const height = maxY - minY;
+  const [topLeft, topRight, , bottomLeft] = corners;
+  const matrix = [(topRight[0] - topLeft[0]) / 36, (topRight[1] - topLeft[1]) / 36,
+    (bottomLeft[0] - topLeft[0]) / 48, (bottomLeft[1] - topLeft[1]) / 48,
+    topLeft[0] - minX, topLeft[1] - minY];
+  const points = corners.map(([px, py]) => `${(px - minX).toFixed(2)},${(py - minY).toFixed(2)}`).join(' ');
+  const artwork = tileArt(tile).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  const localPoints = vertices => vertices.map(([px, py]) => `${(px - minX).toFixed(2)},${(py - minY).toFixed(2)}`).join(' ');
+  const topPoints = localPoints([corners[0], corners[1], topBack[1], topBack[0]]);
+  const sidePoints = localPoints([corners[1], corners[2], bottomBack, topBack[1]]);
+  const face = `<svg class="tile-art" viewBox="0 0 ${width} ${height}" aria-hidden="true">
+    <polygon class="s02-own-side" points="${sidePoints}"/>
+    <polygon class="s02-own-top" points="${topPoints}"/>
+    <polygon class="s02-own-face" points="${points}"/>
+    <g transform="matrix(${matrix.map(n => n.toFixed(5)).join(' ')})">${artwork}</g></svg>`;
+  const attrs = playable ? `type="button" data-tile="${tile}" data-index="${index}" aria-pressed="${selected}"` : 'role="img"';
+  return `<${tag} class="tile s02-own-tile ${drawn ? 'drawn' : ''} ${selected ? 'selected' : ''}"
+    style="--left:${(minX / 3.6).toFixed(3)}%;--top:${((minY - 125) / 2.35).toFixed(3)}%;--width:${((maxX - minX) / 3.6).toFixed(3)}%;--height:${((maxY - minY) / 2.35).toFixed(3)}%"
+    aria-label="${tileName(tile)}${won ? '，胡进' : drawn ? '，新摸' : ''}" ${attrs} ${arrived ? 'data-s02-arrival' : ''}>${face}</${tag}>`;
+}
+
+function s02Table(view, beat = null, selectedIndex = null) {
+  const playerCanAct = view.actions?.some(action => ['discard', 'hu', 'pass'].includes(action.type));
+  const active = playerCanAct ? 0 : beat?.seat ?? view.turn;
+  const fresh = view.pending?.kind === 'discard' ? view.pending : null;
+  const claimed = view.result?.type === 'discardHu' ? view.result : null;
+  const own = view.players[0].hand.slice().sort((a, b) => TILES.indexOf(a) - TILES.indexOf(b));
+  const ownExtra = view.drawn ?? (claimed?.winner === 0 ? claimed.tile : null);
+  if (ownExtra) own.splice(own.indexOf(ownExtra), 1);
+  const walls = Array.from({ length: Math.ceil(view.wallCount / 2) }, (_, index) => s02WallStack(index, view.wallCount)).join('');
+  const sides = [2, 1].map(seat => {
+    const player = view.players[seat];
+    const drawn = view.turn === seat && view.phase === 'act' && (view.wallCount < 44 || Boolean(beat?.type === 'draw'));
+    if (player.hand) {
+      const hand = player.hand.slice().sort((a, b) => TILES.indexOf(a) - TILES.indexOf(b));
+      const won = claimed?.winner === seat;
+      if (won) hand.splice(hand.indexOf(claimed.tile), 1);
+      const faceUp = [...hand, ...(won ? [claimed.tile] : [])].map((tile, index) => {
+        const winning = won && index === hand.length;
+        return s02FlatTile(tile, s02OpenPosition(seat, index, winning), 's02-open-tile',
+          `${winning ? 'data-s02-win data-s02-arrival' : 'data-s02-open-tile'}`);
+      }).join('');
+      let back = '';
+      if (drawn) {
+        const { origin: [x, y], right } = s02OpenPosition(seat, hand.length, true);
+        back = s02StandingTile(x, Math.min(y, y + right[1]), seat,
+          `data-s02-back="${seat}" ${beat?.type === 'draw' && beat.seat === seat ? 'data-s02-arrival' : ''}`);
+      }
+      return `<g data-s02-open-hand="${seat}" aria-label="${seat === 2 ? '左边' : '右边'}摊开的手牌">${faceUp}${back}</g>`;
+    }
+    const x = seat === 2 ? 5 : 95;
+    // 从远到近绘制，近处的牌遮住远处的牌。
+    return `<g aria-label="${seat === 2 ? '左边' : '右边'}的手牌">${Array.from({ length: player.handCount }, (_, index) => {
+      const freshDraw = drawn && index === player.handCount - 1;
+      const y = 88 - index * 5.1 - (freshDraw ? 2 : 0);
+      return s02StandingTile(x, y, seat, `data-s02-concealed="${seat}"
+        ${freshDraw ? 'data-s02-back="' + seat + '"' : ''}
+        ${freshDraw && beat?.type === 'draw' && beat.seat === seat ? 'data-s02-arrival' : ''}`);
+    }).join('')}</g>`;
+  }).join('');
+  const rivers = [2, 1, 0].map(seat => {
+    const tiles = view.players[seat].river;
+    return `<g data-river="${seat}" aria-label="${['你', '右边', '左边'][seat]}打过的牌">${tiles.map((tile, index) => {
+      const placement = s02RiverPosition(seat, index);
+      const last = index === tiles.length - 1;
+      const arrived = last && ['discard', 'light'].includes(beat?.type) && beat.seat === seat;
+      const offered = last && fresh?.player === seat;
+      return s02FlatTile(tile, placement, 's02-flat' + (offered ? ' s02-fresh' : ''),
+        `data-s02-river-tile="${tile}" data-s02-river-row="${placement.row}" ${arrived ? 'data-s02-arrival' : ''}${offered ? ' data-s02-offered' : ''}`);
+    }).join('')}</g>`;
+  }).join('');
+  const melds = view.players.map((player, seat) => `<g data-s02-melds="${seat}" aria-label="${['你', '右边', '左边'][seat]}的副露">${player.melds.map((meld, group) =>
+    meldTiles(meld).map((tile, index) => s02FlatTile(tile, s02MeldPosition(seat, group, index), 's02-meld-tile',
+      `data-s02-meld-tile="${tile}" data-s02-meld-index="${index}"`)).join('')).join('')}</g>`).join('');
+  const hand = [...own, ...(ownExtra ? [ownExtra] : [])].map((tile, index) => {
+    const drawn = Boolean(ownExtra) && index === own.length;
+    const playable = (!view.players[0].lit || drawn)
+      && view.actions?.some(action => action.type === 'discard' && action.tile === tile);
+    if (view.players[0].lit && !drawn) return '';
+    return s02OwnTile(tile, drawn ? 87.2 : 9.5 + index * 5.75, drawn, selectedIndex === index,
+      playable, index, drawn && ['draw', 'hu'].includes(beat?.type) && beat.seat === 0,
+      drawn && claimed?.winner === 0);
+  }).join('');
+  const ownOpen = view.players[0].lit ? `<g data-s02-open-hand="0" aria-label="你摊开的手牌">${own.map((tile, index) =>
+    s02FlatTile(tile, s02OpenPosition(0, index, false), 's02-open-tile', 'data-s02-open-tile')).join('')}</g>` : '';
+  return `<section class="s02-table" aria-label="从你座位看三人牌桌" data-active-seat="${active}" ${beat ? `data-s02-beat="${beat.type}-${beat.seat}"` : ''}>
+    <svg class="s02-scene" viewBox="0 125 360 235" role="group" aria-label="牌墙、对手手牌与三家弃牌">
+      ${s02Polygon([[-5, -4, -3], [105, -4, -3], [105, 106, -3], [-5, 106, -3]], 's02-table-edge')}
+      ${s02Polygon([[0, 0, 0], [100, 0, 0], [100, 100, 0], [0, 100, 0]], 's02-felt-face')}
+      <g aria-label="牌墙还剩 ${view.wallCount} 张">${walls}</g>
+      ${sides}${rivers}${melds}${ownOpen}
+    </svg>
+    <div class="s02-hand" aria-label="你的手牌">${hand}</div>
+  </section>`;
+}
+
+
+function lessonQuestion(id, view, prompt) {
+  if (id === 'S05' && view.step === 1 && !['4p', '6p'].every(tile => view.players[0].hand.includes(tile))) {
+    return '摸到三筒，这手还能怎么听？';
+  }
+  if (id === 'S06' && view.step === 1 && !['1s', '2s'].every(tile => view.players[0].hand.includes(tile))) {
+    return '摸到三条，这手还留条子吗？';
+  }
+  if (id === 'S07' && view.step === 1 && view.players[0].lit) {
+    return '亮倒了，这张三筒要打回去。';
+  }
+  if (id === 'S07' && view.step === 1 && view.trail[0]?.shanten > 0) return '三筒来了，这手能听了吗？';
+  if (id === 'S08' && view.step === 1 && !view.players[0].hand.includes('5p')) {
+    return '六条来了，这手怎么打？';
+  }
+  return prompt;
+}
+
+function lessonTip(id, view, tip) {
+  const { hand, lit } = view.players[0];
+  if (id === 'S05' && view.step === 1 && !['4p', '6p'].every(tile => hand.includes(tile))) {
+    return '看看三筒能跟手里哪些牌接起来，再数牌河里已经打过的牌。';
+  }
+  if (id === 'S06' && view.step === 1 && !['1s', '2s'].every(tile => hand.includes(tile))) {
+    return '先看三条还能接成什么，再想做清一色得换掉哪些牌。';
+  }
+  if (id === 'S07' && view.step === 1 && lit) return '手里摊开的牌都得留着，只有新摸的三筒能打。';
+  if (id === 'S07' && view.step === 1 && view.trail[0]?.shanten > 0) return '看看三筒跟哪几张能接上，再找一张打出去。';
+  if (id === 'S08' && view.step === 1 && !hand.includes('5p')) return '先对照亮家的听口，再看六条能不能帮自己成听。';
+  return tip;
+}
+
+function exposedWaitComment(threats) {
+  if (!threats.length) return '';
+  const hit = threats.find(threat => threat.hits);
+  if (hit) return '这张正是亮家等的牌，打出去会点炮。';
+  return '这张不在亮家的听口里。另一家还没亮，得另看。';
+}
+
+function lessonDiscardComment(id, f, source) {
+  const { step, trail } = source;
+  const heard = f.shanten === 0;
+  const waitsFor = tile => f.tiles.some(entry => entry.tile === tile);
+  if (id === 'S04') {
+    const first = trail.find(item => item.tile === '2p' && ['pong', 'pass'].includes(item.type));
+    if (f.tile === 'B' && first?.type === 'pong' && step === 1) return '碰走两个二筒，留下的一三筒只能等二筒。';
+    if (f.tile === 'B' && first?.type === 'pass' && step === 2) return '没碰，四筒接进来了。二三四筒能成一组，另留一二筒等三筒。';
+    if (step === 4) return heard ? '七条碰出去不能当将了。上面是按剩下的牌重新数的听口。'
+      : '七条碰出去不能当将了。这一打还没凑成听。';
+  }
+  if (id === 'S05') {
+    if (step === 0 && f.tile === 'F') return '留四六筒卡五。桌上已经打过一张五筒。';
+    if (step === 1 && f.tile === '3p' && heard && waitsFor('5p')) return '留四六筒还是卡五。桌上又打过一张五筒，未见只剩两张。';
+    if (step === 1 && f.tile === '6p' && heard && waitsFor('2p') && waitsFor('5p')) return '留三四筒改两面。除了五筒，还能胡二筒。';
+  }
+  if (id === 'S06') {
+    if (f.threats.length) return exposedWaitComment(f.threats);
+    if (step === 1 && f.tile === '1p' && f.offSuit.join() === '1s,2s,3s' && f.unseen === 15) return '留住一二三条这组顺子，还是听牌，能胡的牌更多。';
+    if (step === 1 && f.tile === '3s' && f.offSuit.join() === '1s,2s' && heard) return '拆了三条，手里还有一二条。想做清一色还得换掉这两张，听口也窄了。';
+    if (f.offSuit.length) return `手里还留着 ${f.offSuit.length} 张非筒子。想做清一色，这些都得换掉。`;
+    return '手里只剩筒子了，再看有没有听牌。';
+  }
+  if (id === 'S07') {
+    if (f.declared) return '手牌亮给大家看了。往后摸到能胡的牌就胡，否则只能打回新摸的牌。';
+    if (source.analysisView.players[0].lit) return '亮倒后只能打回这张，听口没变。';
+    if (step === 0 && heard) return '先不亮，照样听。下一摸还可以换听口。';
+    if (step === 1 && f.tile === '6p' && heard && waitsFor('2p') && waitsFor('5p')) return '没亮还能换听。留三四筒，比原来多了二筒这个听口。';
+  }
+  if (id === 'S08') {
+    if (step === 0 && f.tile === '4s') return '四条避开了亮家的五筒听口，自己退到一向听。另一家还得另看。';
+    return exposedWaitComment(f.threats);
+  }
+  return '';
+}
+
+function lessonClaimComment(id, f) {
+  if (f.passedHu && id !== 'S02') return '这张本来能胡。过了以后，下次摸牌前不能胡别人打的牌。';
+  if (id === 'S04') {
+    if (f.tile === '2p') return f.response === 'pong' ? '碰走两个二筒，一二三筒就拆开了。现在得先打一张。'
+      : '先留着一二二三筒，照常摸牌。看看还能接成什么。';
+    if (f.tile === '7s') return f.response === 'pong' ? '七条从对子变成了明刻，不能拿来做将了。接着出一张。'
+      : '留着这对七条做将，先按顺序摸牌。';
+    return f.response === 'pong' ? '两张手牌进了明刻，接着出一张。' : '这对先留在手里，按顺序往下摸。';
+  }
+  return '';
+}
+
+function lastLessonDiscard(trail) {
+  for (let i = trail.length - 1; i >= 0; i--) {
+    const item = trail[i];
+    if (item.type === 'discard' || item.type === 'light') return item;
+  }
+}
+
+function lessonTakeaways(id, view, fallback) {
+  const first = view.trail[0];
+  const last = lastLessonDiscard(view.trail);
+  if (id === 'S04') {
+    const second = view.trail.find(item => item.tile === '7s' && ['pong', 'pass'].includes(item.type));
+    return [
+      first.type === 'pong' ? '碰了二筒，一二三筒这组被拆开。' : '过了二筒，一二二三筒留在手里，摸进四筒还能重新配。',
+      second ? (second.type === 'pong' ? '碰了七条，得另找一对做将。' : '过了七条，手里还能留这对做将。') : fallback[1],
+    ];
+  }
+  if (id === 'S05') {
+    if (view.result?.winner === 0 && view.result.tile === '5p') return ['这局胡进五筒，四六筒正好接成四五六筒。', '胡之前桌上见过一张五筒，未见只剩三张。'];
+    const passedFive = view.trail.some(item => item.type === 'pass' && item.tile === '5p');
+    const second = passedFive ? '你过了五筒。它留在牌河里，下一手数听口得再扣掉这张。' : fallback[1];
+    if (last?.shanten !== 0) return ['最后一打还没听，先凑到能听，再比较听口。', second];
+    const kinds = last.tiles.map(item => item.tile).join();
+    if (kinds === '5p') return [`最后一打只等五筒，${last.unseen} 张未见。`, second];
+    if (kinds === '2p,5p') return [`最后一打改成听二筒、五筒，共 ${last.unseen} 张未见。`, second];
+    return fallback;
+  }
+  if (id === 'S06') {
+    if (view.result?.type === 'selfHu' && view.result.winner === 0 && view.result.tile === '3s') {
+      return ['这局摸三条接成一二三条，直接自摸。', '筒子多时也先看看，留下的条子能不能很快成组。'];
+    }
+    const count = last?.offSuit.length;
+    return [count ? `最后一打还留着 ${count} 张非筒子，做清一色得接着换。`
+      : '最后一打只留筒子了，能不能胡还得数牌形。', last?.threats.length
+      ? '亮家能胡哪张，和自己打完能不能听，要分开算。' : fallback[1]];
+  }
+  if (id === 'S07') {
+    const light = view.trail.find(item => item.type === 'light');
+    const changed = !light && last && last !== first && first.shanten === 0 && last.shanten === 0
+      && first.tiles.map(t => t.tile).join() !== last.tiles.map(t => t.tile).join();
+    return [light ? `你打${tileName(light.tile)}亮倒，后面只能打回新摸的牌。`
+      : changed ? '你没亮，下一摸换了听口。' : '你没亮，手牌留在自己面前，还能按下一摸改打别张。', fallback[1]];
+  }
+  if (id === 'S08') {
+    const hit = view.result?.type === 'discardHu' && view.result.winner === 2 && view.result.from === 0;
+    return [hit ? `你打的${tileName(view.result.tile)}正好是亮家等的牌，这一打点了炮。`
+      : '这局你打出的牌避开了亮家的听口。', fallback[1]];
+  }
+  return fallback;
+}
+
+
+const app = document.querySelector('#app');
+const names = ['你', '下家', '上家'];
+const actionNames = { draw: '摸到', discard: '打出', light: '亮倒打出', hu: '胡', pass: '过', pong: '碰' };
+let script = null;
+let session = null;
+let history = [];
+let selected = null;
+let alternative = null;
+let s02Busy = false;
+let s02Review = null;
+
+function control(label, command, primary = false, disabled = false) {
+  return `<button class="control ${primary ? 'primary' : ''}" data-command="${command}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+}
+
+const distanceLabel = n => n === null ? '做不了了' : n < 0 ? '已成胡' : n === 0 ? '听牌' : n + ' 向听';
+const tileStats = list => list.map(({ tile, unseen }) => tileName(tile) + ' ' + unseen + ' 张').join(' · ');
+const tileNames = list => list.map(({ tile }) => tileName(tile)).join('、');
+
+function routeMarkup(routes) {
+  return `<p class="routes">普通胡 ${distanceLabel(routes.standard)} <span>·</span> 七对 ${distanceLabel(routes.sevenPairs)}</p>`;
+}
+
+function structureMarkup({ changes }) {
+  const show = patterns => patterns.map(p => p.tiles.map(tileName).join('、') + p.kind).join(' / ');
+  const lost = changes.lost.slice(0, 3);
+  const kept = changes.kept.slice(0, 4);
+  return `<p><strong>拆了什么</strong> ${lost.length ? show(lost) : '原来的组、对子和搭子都还在'}</p>
+    <p><strong>留下什么</strong> ${kept.length ? show(kept) : '主要是单张，等摸牌再凑'}</p>
+    <p class="muted">有的搭法用的是同一张牌，得挑一种用。</p>`;
+}
+
+function waitsMarkup(stats) {
+  const label = stats.shanten === 0 ? '等这些牌' : '这些牌能进';
+  return `<p><strong>${label}</strong> ${stats.tiles.length ? tileStats(stats.tiles) + '（未见）' : '眼下没有'}</p>`;
+}
+
+function qualityMarkup(detail) {
+  if (!detail?.nextWaits.length) return '';
+  return `<details><summary>下一摸能听什么？</summary><ul>${detail.nextWaits.map(item =>
+    `<li>摸${tileName(item.draw)}，打${tileName(item.discard)}${item.hitsExposedWait ? '<strong>会点亮家</strong>。单看牌形，' : '，'}听 ${tileStats(item.tiles)}（未见）${item.unseen ? '' : '，能胡的牌都见完了'}</li>`).join('')}</ul>
+    <p class="muted">按现在见到的牌算。有人再打牌，就得重数。${detail.threats.length ? '没亮的那家等什么还不知道。' : ''}</p></details>`;
+}
+
+function alternativeMarkup(f, source = session) {
+  const alt = alternative ? comparisonDetail(source, alternative) : null;
+  return `<details class="compare" data-compare-source="${source === s02Review && source !== session ? 'review' : 'current'}" ${alt ? 'open' : ''}><summary>换一张比比</summary>
+    <p class="muted">还是刚才那手牌，换一张打打看。</p>
+    <div class="compare-list" role="group" aria-label="选择对照弃牌">
+      ${f.comparison.map(entry => `<button class="control comparison-choice" data-compare="${entry.tile}" aria-pressed="${entry.tile === alternative}">
+        打${tileName(entry.tile)}${entry.tile === f.tile ? '（刚才打的）' : ''}<small>${distanceLabel(entry.shanten)} · ${entry.liveKinds} 种 / ${entry.unseen} 张未见${entry.threats.some(threat => threat.hits) ? ' · 亮家等这张' : ''}</small>
+      </button>`).join('')}
+    </div>
+    ${alt ? `<div class="alternative"><h3>要是打${tileName(alt.tile)}</h3>
+      ${alt.threats.length ? `<p>${exposedWaitComment(alt.threats)}</p>` : ''}
+      ${waitsMarkup(alt)}${structureMarkup(alt)}${qualityMarkup(alt)}</div>` : ''}
+    </details>`;
+}
+
+function discardComment(f, source) {
+  const peer = f.strongestPeer;
+  if (f.shanten > f.best) {
+    const better = f.comparison[0];
+    return better.shanten === 0
+      ? `打${tileName(better.tile)}就能听，这一打还没听。`
+      : `打${tileName(better.tile)}只差 ${better.shanten} 步听，这手还差 ${f.shanten} 步。`;
+  }
+  if (peer) {
+    const delta = f.unseen - peer.unseen;
+    const name = tileName(peer.tile);
+    if (delta) {
+      const same = f.shanten === 0 ? '都能听' : f.shanten === 1 ? '都差一步听' : '都差 ' + f.shanten + ' 步听';
+      return `${same}，按未见牌算，比打${name}${delta > 0 ? '多' : '少'} ${Math.abs(delta)} 张。`;
+    }
+    if (f.shanten === 0 && tileNames(f.tiles) !== tileNames(peer.tiles)) {
+      return `跟打${name}一样多，但那一手等${tileNames(peer.tiles)}。`;
+    }
+    const peerLost = shapeChanges(source.analysisView.players[0].hand, peer.tile).lost;
+    const lost = f.changes.lost.find(pattern => !peerLost.some(p => p.tiles.join() === pattern.tiles.join()));
+    if (lost) {
+      const shape = lost.kind === '对子' ? '一对' + tileName(lost.tiles[0]) : lost.tiles.map(tileName).join('、') + '的' + lost.kind;
+      return `跟打${name}一样多，但这一打拆了${shape}。`;
+    }
+    return `跟打${name}一样多，但这一打手里多留一张${name}。`;
+  }
+  return f.shanten === 0 ? '这张一打就听了。' : '这样打，离听牌最近。';
+}
+
+function discardFeedback(f, source = session) {
+  const distance = f.shanten === 0
+    ? !f.unseen ? '能胡的牌都见完了' : f.tiles.length <= 2 ? '听 ' + tileNames(f.tiles) : '听牌'
+    : distanceLabel(f.shanten);
+  const comment = lessonDiscardComment(script.id, f, source) || discardComment(f, source);
+  return `<p class="metrics">${f.declared ? '亮倒打' : '打'}${tileName(f.tile)} · ${distance} · ${f.unseen} 张未见</p>
+    <p class="short-comment">${comment}</p>
+    <details class="why"><summary>为什么</summary>
+      ${waitsMarkup(f)}${structureMarkup(f)}${script.teachesPong ? routeMarkup(f.routes) : ''}
+      ${f.threats.map(({ seat, tiles }) => `<p><strong>${names[seat]}亮倒</strong>，等${tiles.map(tileName).join('、')}。</p>`).join('')}
+      ${script.id === 'S06' ? `<p><strong>还留着的异色牌</strong> ${f.offSuit.map(tileName).join('、') || '没有'}</p>` : ''}
+      ${script.id === 'S05' && f.shanten === 0 ? '<p>卡五星怎么算分，要看你们这桌的约定。</p>' : ''}
+      ${f.declared ? '<p>别人能看见你摊开的牌。亮倒怎么算分，按你们这桌的约定。</p>' : ''}
+      ${f.shanten === 1 ? qualityMarkup(comparisonDetail(source, f.tile)) : ''}
+      <p class="muted">未见的牌也可能在别人手里。</p>
+    </details>${alternativeMarkup(f, source)}`;
+}
+
+function summaryMarkup(view, shape) {
+  const actual = view.trail.map(item => actionNames[item.type] + tileName(item.tile)
+    + (item.type === 'discard' || item.type === 'light' ? `（${distanceLabel(item.shanten)}，${item.unseen} 张未见）` : ''));
+  if (view.result?.winner === 0) actual.push((view.result.type === 'selfHu' ? '自摸' : '胡') + tileName(view.result.tile));
+  if (view.result?.winner > 0) actual.push(names[view.result.winner] + '胡' + tileName(view.result.tile));
+  const lastDiscard = lastLessonDiscard(view.trail);
+  const claim = view.trail.find(item => item.type === 'pong' || item.type === 'pass');
+  let takeaways = lessonTakeaways(script.id, view, script.takeaways);
+  if (script.id === 'S02') {
+    takeaways = ['数听口时，桌上打过的牌要扣掉。', '没见过的牌，也可能在别人手里。'];
+  } else if (script.id === 'S03' && claim) {
+    takeaways = claim.type === 'pong'
+      ? ['碰了红中，要先打一张，七对就做不成了。', '如果过牌，还可以先留着对子，考虑七对。']
+      : ['过了红中，先留住了七对的机会。', '如果碰红中，就要改走普通胡。'];
+  }
+  const lastChoice = lastDiscard
+    ? `<p class="key-choice">你这局最后${lastDiscard.type === 'light' ? '亮倒' : ''}打${tileName(lastDiscard.tile)}，${distanceLabel(lastDiscard.shanten)}，${lastDiscard.unseen} 张未见。</p>`
+    : claim ? `<p class="key-choice">你这局选择了${claim.type === 'pong' ? '碰' : '过'}${tileName(claim.tile)}。</p>` : '';
+  const lastFeedback = view.feedback?.comparison ? session : s02Review;
+  return `<div class="takeaways"><ul>${takeaways.map(t => `<li>${t}</li>`).join('')}</ul>${lastChoice}</div>
+    <details class="recap"><summary>回看这局</summary>
+      ${actual.length ? `<p>你这局怎么打｜${actual.join(' → ')}</p>` : ''}
+      ${shape ? `<p>${shape}</p>` : ''}
+      ${lastFeedback?.feedback?.comparison ? `<details><summary>最后一打</summary>${discardFeedback(lastFeedback.feedback, lastFeedback)}</details>` : ''}
+    </details>`;
+}
+
+function noteMarkup(view) {
+  const f = view.feedback;
+  if (view.scene === 'complete') {
+    let result = '这局打完了';
+    let shape = '';
+    if (view.result?.winner === 0) {
+      const ordinary = view.shapes.find(s => s.type === 'standard');
+      const groups = [...view.players[0].melds.map(meldTiles), ...(ordinary?.melds ?? [])];
+      shape = ordinary ? groups.map(group => group.map(tileName).join('、')).join(' / ')
+        + `。一对${tileName(ordinary.pair)}做将。` : '手里刚好凑齐七对。';
+      result = (view.result.type === 'selfHu' ? '自摸' : '胡') + tileName(view.result.tile)
+        + (ordinary ? '！' : '，七对！');
+    } else if (view.result) {
+      result = view.result.winner === null ? '牌摸完了，这局流局' : names[view.result.winner] + '胡' + tileName(view.result.tile);
+    }
+    return `<h2>${result}</h2>${summaryMarkup(view, shape)}`;
+  }
+  if (f?.response) {
+    const name = tileName(f.tile);
+    const title = f.response === 'pong' ? '碰' + name : script.teachesPong ? '过' + name : '过胡';
+    const explanation = lessonClaimComment(script.id, f) || (f.response === 'pong'
+      ? '碰了就得打牌，这手做不了七对了。'
+      : script.teachesPong ? '照常摸牌，七对还能做。'
+        : '先看看桌上还会打什么，你下次摸牌前，不能胡别人打的牌。');
+    const remaining = f.passedWaits?.tiles.find(entry => entry.tile === f.tile);
+    const result = script.id === 'S05' && remaining ? `${title} · ${name}剩 ${remaining.unseen} 张未见` : title;
+    return `<h2>${result}</h2><p class="short-comment">${explanation}</p>
+      ${script.teachesPong ? `<details class="why"><summary>为什么</summary>${routeMarkup(f.routes)}</details>` : ''}`;
+  }
+  return f ? discardFeedback(f) : '';
+}
+
+function renderS02() {
+  const view = courseView(session);
+  const can = type => view.actions.some(action => action.type === type);
+  const complete = view.scene === 'complete';
+  const paused = view.scene === 'feedback';
+  const step = script.steps[view.step];
+  const actions = view.scene === 'claim'
+    ? (can('pong') ? control('碰' + tileName(view.pending.tile), 'pong', true) : '')
+      + (can('hu') ? control('胡', 'hu', !can('pong')) : '') + control('过', 'pass')
+    : complete ? control('再打一局', 'reset', true)
+      : paused ? control(step.end || view.step === script.steps.length - 1 ? '查看结果' : '继续牌局', 'next', true)
+        : control('出牌', 'discard', true, !selected) + (can('hu') ? control('胡', 'hu') : '')
+          + (step.light ? control('亮倒并打出', 'light', false, !view.actions.some(a => a.type === 'light' && a.tile === selected?.tile)) : '');
+  const review = s02Review && !complete && !paused ? s02Review : null;
+  let question = lessonQuestion(script.id, view, step.prompt);
+  if (view.scene === 'claim') {
+    const offered = tileName(view.pending.tile);
+    question = can('hu') && can('pong') ? `${offered}来了，胡、碰还是过？`
+      : can('hu') ? `${offered}来了，胡还是过？` : `${offered}来了，碰还是过？`;
+  } else if (view.scene === 'choose' && can('hu')) {
+    question = view.drawn ? `摸到${tileName(view.drawn)}能胡，胡还是继续打？` : '这手能胡，胡还是继续打？';
+  } else if (view.scene === 'choose' && script.id === 'S02' && view.step === 0) {
+    question = '留四五筒还是四筒对子？这手打哪张？';
+  }
+  app.innerHTML = `<div class="s02-game">
+    <header class="lesson-heading"><h1>${script.title}</h1><p>${script.objective}</p></header>
+    ${['choose', 'claim'].includes(view.scene) ? `<p class="lesson-question" id="lesson-question">${question}</p>` : ''}
+    ${s02Table(view, null, selected?.index)}
+    <div class="actions s02-actions">${actions}</div>
+    ${(complete || paused) ? `<section class="note" aria-live="polite">${noteMarkup(view)}</section>` : ''}
+    ${['choose', 'claim'].includes(view.scene) ? `<details class="table-tip"><summary>看提示</summary><p>${lessonTip(script.id, view, step.tip)}</p></details>` : ''}
+    ${review && script.id === 'S02' ? `<details class="s02-review"><summary>复盘</summary>${discardFeedback(review.feedback, review)}</details>` : ''}
+    <nav class="utility" aria-label="练习操作">${control('上一步', 'undo', false, !history.length)}
+      ${complete ? '' : control('重练', 'reset')}${control('选课', 'menu')}</nav>
+  </div>`;
+}
+
+function s02Lock() {
+  s02Busy = true;
+  app.querySelector('.s02-game').setAttribute('aria-busy', 'true');
+  app.querySelectorAll('button').forEach(button => { button.disabled = true; });
+}
+
+async function animateS02(beat, sourceTile = null) {
+  const table = app.querySelector('.s02-table');
+  let source = sourceTile;
+  if (!source) {
+    source = beat.type === 'draw' ? [...table.querySelectorAll('[data-s02-wall-piece]')].at(-1)
+      : beat.type === 'hu' ? table.querySelector(`[data-river="${beat.from}"] [data-s02-offered]`)
+        : table.querySelector(beat.fromDraw ? `[data-s02-back="${beat.seat}"]`
+          : `[data-s02-concealed="${beat.seat}"]:nth-child(7)`);
+  }
+  const origin = source?.getBoundingClientRect();
+  table.outerHTML = s02Table(beat.view, beat);
+  const target = app.querySelector('[data-s02-arrival]');
+  if (target && origin && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const destination = target.getBoundingClientRect();
+    const dx = origin.left + origin.width / 2 - destination.left - destination.width / 2;
+    const dy = origin.top + origin.height / 2 - destination.top - destination.height / 2;
+    await target.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0px 0px' }], {
+      duration: beat.type === 'draw' ? 310 : 360,
+      easing: 'cubic-bezier(.22,.73,.31,1)',
+    }).finished;
+  }
+  await new Promise(resolve => setTimeout(resolve, beat.type === 'discard' ? 200 : 125));
+}
+
+async function openS02() {
+  renderS02();
+  window.scrollTo(0, 0);
+  s02Lock();
+  try {
+    const view = courseView(session);
+    if (!view.drawn) return;
+    const before = { ...view, actions: [], drawn: null, wallCount: view.wallCount + 1,
+      players: view.players.map((player, seat) => seat === 0
+        ? { ...player, hand: player.hand.slice(0, -1) } : player) };
+    app.querySelector('.s02-table').outerHTML = s02Table(before);
+    await animateS02({ type: 'draw', seat: 0, view: { ...view, actions: [] } });
+  } finally {
+    s02Busy = false;
+    renderS02();
+  }
+}
+
+async function animatePong(before, after) {
+  const sourceTable = app.querySelector('.s02-table');
+  const tile = before.game.pending.tile;
+  const hand = [...sourceTable.querySelectorAll('.s02-hand [aria-label]')]
+    .filter(element => element.getAttribute('aria-label') === tileName(tile)).slice(0, 2);
+  const offered = sourceTable.querySelector('[data-s02-offered]');
+  if (hand.length !== 2 || !offered) throw new Error('碰牌动画缺少来源牌');
+  const origins = [offered, ...hand].map(element => element.getBoundingClientRect());
+  sourceTable.outerHTML = s02Table(courseView(after), { type: 'pong', seat: 0 });
+  const targets = [...app.querySelectorAll('[data-s02-melds="0"] [data-s02-meld-tile]')].slice(-3);
+  if (targets.length !== 3) throw new Error('碰牌动画缺少目标牌');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    await Promise.all(targets.map((target, index) => {
+      const end = target.getBoundingClientRect();
+      const origin = origins[index];
+      const dx = origin.left + origin.width / 2 - end.left - end.width / 2;
+      const dy = origin.top + origin.height / 2 - end.top - end.height / 2;
+      return target.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0px 0px' }],
+        { duration: 450, easing: 'cubic-bezier(.22,.73,.31,1)' }).finished;
+    }));
+  }
+  await new Promise(resolve => setTimeout(resolve, 200));
+}
+
+async function playS02(command) {
+  if (command === 'undo') {
+    const previous = history.pop();
+    session = previous.session;
+    s02Review = previous.review;
+    selected = alternative = null;
+    renderS02();
+    return;
+  }
+  const before = session;
+  const review = s02Review;
+  const source = selected && app.querySelector(`[data-index="${selected.index}"]`);
+  const beats = [];
+  let acted;
+  let next;
+  if (command === 'next') {
+    acted = before;
+    next = advanceCourse(script, before, beat => beats.push(beat));
+  } else {
+    const action = ['discard', 'light'].includes(command) ? { type: command, tile: selected.tile } : { type: command };
+    acted = chooseAction(before, action);
+    next = acted;
+  }
+  history.push({ session: before, review });
+  selected = alternative = null;
+  s02Lock();
+  try {
+    if (command === 'discard' || command === 'light') {
+      s02Review = acted;
+      await animateS02({ type: command, seat: 0, view: courseView(acted) }, source);
+    } else if (command === 'pong' && acted.scene !== 'complete') {
+      await animatePong(before, acted);
+    } else if (acted.game.result?.type === 'discardHu' && command !== 'next') {
+      const { winner: seat, from } = acted.game.result;
+      await animateS02({ type: 'hu', seat, from, view: courseView(acted) });
+    }
+    for (const beat of beats) await animateS02(beat);
+  } finally {
+    session = next;
+    s02Busy = false;
+    renderS02();
+  }
+}
+
+function render() {
+  if (!session) {
+    app.innerHTML = `<section class="intro"><div class="eyebrow">连续实战 · 三人卡五星</div>
+      <h1>选择一节练习</h1><p>实验版 · 本练习基于一套三人卡五星教学规则，不同牌桌玩法可能不同。</p><div class="lesson-list">${SCRIPTS.map(item => `<article class="lesson">
+        <h2>${item.id} · ${item.title}</h2><p>${item.objective}</p>
+        ${control('开始练习', 'start-' + item.id, true)}</article>`).join('')}</div></section>`;
+    return;
+  }
+  renderS02();
+}
+
+app.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || button.disabled || s02Busy) return;
+  const command = button.dataset.command;
+  if (button.dataset.compare) {
+    alternative = button.dataset.compare;
+    const source = button.closest('[data-compare-source="review"]') ? s02Review : session;
+    button.closest('.compare').outerHTML = alternativeMarkup(source.feedback, source);
+    app.querySelector(`[data-compare="${alternative}"]`).focus({ preventScroll: true });
+    return;
+  }
+  if (button.dataset.tile) {
+    const index = Number(button.dataset.index);
+    selected = selected?.index === index ? null : { index, tile: button.dataset.tile };
+    for (const tile of app.querySelectorAll('button[data-tile]')) {
+      const active = selected?.index === Number(tile.dataset.index);
+      tile.classList.toggle('selected', active);
+      tile.setAttribute('aria-pressed', String(active));
+    }
+    const confirm = app.querySelector('[data-command="discard"]');
+    confirm.disabled = !selected;
+    confirm.textContent = selected ? '打出' + tileName(selected.tile) : '出牌';
+    const light = app.querySelector('[data-command="light"]');
+    if (light) light.disabled = !courseActions(session).some(a => a.type === 'light' && a.tile === selected?.tile);
+    return;
+  }
+  if (command === 'menu' || command.startsWith('start-') || command === 'reset') {
+    if (command !== 'reset') script = SCRIPTS.find(item => command === 'start-' + item.id) ?? null;
+    session = script ? startCourse(script) : null;
+    history = [];
+    s02Review = null;
+    if (script) {
+      selected = alternative = null;
+      void openS02();
+      return;
+    }
+  } else if (script) {
+    void playS02(command);
+    return;
+  } else if (command === 'undo') {
+    session = history.pop();
+  } else {
+    const next = command === 'next' ? advanceCourse(script, session) : chooseAction(session,
+      command === 'discard' ? { type: 'discard', tile: selected.tile } : { type: command });
+    history.push(session);
+    session = next;
+  }
+  selected = null;
+  alternative = null;
+  render();
+  const target = app.querySelector('#step-title, .note h2, .note > .metrics') ?? app.querySelector('h1');
+  if (target) {
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    (target.closest('.note') ?? target).scrollIntoView({ block: 'nearest' });
+  }
+});
+const directCourse = document.body.dataset.initialCourse;
+if (directCourse === 'S02') {
+  script = SCRIPTS.find(item => item.id === directCourse);
+  session = startCourse(script);
+  void openS02();
+} else render();
+
+})();</script>
+</body>
+</html>

@@ -94,6 +94,12 @@ export const works: readonly WorkMeta[] = [
     href: "/works/ai-life-comics",
   },
   {
+    id: "mahjong-tutorial",
+    title: "卡五星实战教学",
+    category: "experiment",
+    href: "/works/mahjong-tutorial",
+  },
+  {
     id: "jingmiansen",
     title: "静眠森",
     category: "creation",
