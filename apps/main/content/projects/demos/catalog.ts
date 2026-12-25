@@ -97,9 +97,9 @@ export const demos = [{
   audience: "门店运营与区域管理人员",
   collection: {
     category: "零售",
-    description: "查看门店经营周报，选择日期生成复盘，追踪销售额变化集中在哪家门店、哪个品项。",
+    description: "查看门店周报，按日期复盘各店各商品的销售额变化。",
     features: ["区域经营总览", "周报版本切换", "自选时段复盘", "分析引擎切换", "商品量价对比", "每日明细核对"],
-    image: "/projects/demos/collection/retail-analysis.jpg",
+    image: "/projects/demos/collection/retail-seafood.jpg",
   },
   cover: { label: "水一方", sub: "大连区域 · 门店经营简报", line: "从门店周报追到每日明细。", note: "模拟销售数据", theme: "finance" },
   featureGroups: [
