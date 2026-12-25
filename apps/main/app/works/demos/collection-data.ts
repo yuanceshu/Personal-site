@@ -9,7 +9,7 @@ type CollectionDemo = {
   entryLabel: string;
 };
 
-const existingIds = ["island-travel", "finance-assistant", "linquan", "qintai-ticketing", "medical-ai", "restaurant-ai"];
+const existingIds = ["island-travel", "finance-assistant", "linquan", "qintai-ticketing", "medical-ai", "restaurant-ai", "retail-analysis"];
 const heating = demos.find((demo) => demo.id === "heating")!;
 
 // 展示口径和顺序仅用于合集页，不改变共享目录中的作品信息。

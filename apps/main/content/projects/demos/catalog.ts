@@ -87,4 +87,23 @@ export const demos = [{
   collection: { category: "供暖", description: "说出缴费或断暖需求，助手引导选房、备齐材料并确认办理。", features: ["自然语言办理与政策咨询", "演示房屋绑定与多房屋选择", "费用查询与模拟支付", "支付记录与模拟电子发票", "断暖申请、材料登记与补件", "审核进度与对话恢复"], image: "/projects/demos/collection/heating.svg" },
   cover: { label: "和煦供暖", sub: "缴费、断暖与进度 · 虚构住户", line: "说出需要，暖心办理。", note: "虚构业务与模拟支付 · 材料仅保存元数据", theme: "heating" },
   featureGroups: [{ label: "供暖服务", items: ["自然语言咨询与多房屋选择", "演示房屋绑定与费用查询", "明确确认、模拟支付与发票"] }, { label: "断暖办理", items: ["申请草稿与模拟材料登记", "材料核对、提交与补件", "审核进度与断暖费用支付"] }],
+}, {
+  id: "retail-analysis",
+  title: "水一方 · 经营分析助手",
+  subtitle: "从门店周报追到每日明细。",
+  description: "查看大连区域两家门店的模拟销售实绩，按日期复盘品项波动，核对经营发现和建议的依据。",
+  tags: ["零售", "经营分析", "模拟数据"],
+  href: "/works/demos/retail-analysis",
+  audience: "门店运营与区域管理人员",
+  collection: {
+    category: "零售",
+    description: "查看门店经营周报，选择日期生成复盘，追踪销售额变化集中在哪家门店、哪个品项。",
+    features: ["区域经营总览", "周报版本切换", "自选时段复盘", "分析引擎切换", "商品量价对比", "每日明细核对"],
+    image: "/projects/demos/collection/retail-analysis.jpg",
+  },
+  cover: { label: "水一方", sub: "大连区域 · 门店经营简报", line: "从门店周报追到每日明细。", note: "模拟销售数据", theme: "finance" },
+  featureGroups: [
+    { label: "经营周报", items: ["区域经营总览", "周报版本切换", "商品量价对比"] },
+    { label: "自选复盘", items: ["自选时段复盘", "分析引擎切换", "每日明细核对"] },
+  ],
 }] as const;

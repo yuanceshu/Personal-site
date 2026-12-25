@@ -48,7 +48,7 @@ export function CollectionBrowser() {
           const index = demos.findIndex((item) => item.id === demo.id);
           return (
             <article className="demo-card" id={`demo-${demo.id}`} key={demo.id}>
-              <Link className="demo-card-link" href={demo.href} aria-label={`${demo.entryLabel}：${demo.title}`}>
+              <Link prefetch={demo.id === "retail-analysis" ? false : undefined} className="demo-card-link" href={demo.href} aria-label={`${demo.entryLabel}：${demo.title}`}>
                 <div className="demo-card-image">
                   <Image src={demo.collection.image} alt={`${demo.title} 场景示意`} fill sizes="(max-width: 800px) 100vw, 50vw" />
                 </div>

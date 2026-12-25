@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand }} · 门店经营简报</title>
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/report.css">
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/console.css">
+  <script defer src="/projects/demos/retail-analysis/analysis.js"></script>
+</head>
+<body>
+{% include 'header.html' %}
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <h1>{{ area }}经营总览</h1>
+      <p class="scope">{{ scope }}</p>
+    </div>
+    <span class="demo">示例数据</span>
+  </div>
+  <div class="dashboard">
+    <section class="panel latest">
+      {% if latest %}
+      {% set region = latest.metrics.region %}
+      <div class="panel-heading">
+        <h2>本期周报</h2>
+        <span class="panel-period">{{ region.current.daily|span }}</span>
+      </div>
+      <div class="latest-hero">
+        <div>
+          <p class="latest-label">{{ '已入账销售额' if region.current.missing else '区域销售总额' }}</p>
+          <div class="amount">{% if region.current.amount is none %}无数据{% else %}<small>¥</small>{{ region.current.amount|number }}{% endif %}</div>
+          {% if region.current.missing %}<p class="scope">{{ region.current|coverage }}</p>{% endif %}
+          <div class="comparison">
+            {% if region.rate is not none %}
+              <span class="change {{ 'is-up' if region.rate > 0 else 'is-flat' if region.rate == 0 else '' }}">{{ '↓' if region.rate < 0 else '↑' if region.rate > 0 else '持平' }} {{ region.rate|abs|number }}%</span>
+            {% elif not region.delta %}<span class="comparison-pill">本期暂不对比涨跌</span>
+            {% else %}<span class="comparison-pill">差额 {{ region.delta.amount|number }} 元</span>{% endif %}
+            <span>上周 {% if region.previous.amount is none %}无数据{% else %}¥{{ region.previous.amount|number }}{% endif %}</span>
+          </div>
+          {% if region.previous.missing %}<p class="scope">上周{{ region.previous|coverage }}</p>{% endif %}
+        </div>
+        {% if latest.stores %}
+        <div class="latest-stores">
+          <div class="latest-stores-title">各门店实绩</div>
+          {% for key in latest.stores %}
+            {% set st = latest.metrics[key] %}
+            <div class="latest-store-row">
+              <b>{{ st.name }}</b>
+              <span class="latest-store-val">
+                <span>{% if st.current.amount is none %}无数据{% else %}¥{{ st.current.amount|number }}{% endif %}</span>
+                <span class="latest-store-delta {{ 'is-down' if st.delta and st.delta.amount < 0 else 'is-up' if st.delta and st.delta.amount > 0 else '' }}">
+                  {% if not st.delta %}暂不对比{% elif st.delta.amount == 0 %}持平{% elif st.rate is not none %}{{ '+' if st.rate > 0 }}{{ st.rate|number }}%{% else %}{{ st.delta.amount|number }}{% endif %}
+                </span>
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% if latest.focus %}
+        {% set focus = latest.metrics[latest.focus] %}
+        <div class="latest-focus">
+          <span class="latest-focus-kicker">本期核心关注</span>
+          <p class="highlight">{{ focus.name }}
+            {% if focus.delta.quantity %}{{ '少售' if focus.delta.quantity < 0 else '多售' }} {{ focus.delta.quantity|abs|number }} {{ focus.unit }}{% endif %}
+            {% if focus.delta.price %}均价{{ '下降' if focus.delta.price < 0 else '上升' }} {{ focus.delta.price|abs|number }} 元/{{ focus.unit }}{% endif %}
+            {% if focus.delta.amount %} · 销售额{{ '减少' if focus.delta.amount < 0 else '增加' }} {{ focus.delta.amount|abs|number }} 元{% endif %}
+          </p>
+        </div>
+      {% endif %}
+      <div class="latest-actions">
+        <a class="primary" href="{{ base }}/weekly">阅读完整周报 <span aria-hidden="true">→</span></a>
+      </div>
+      {% else %}
+      <div class="panel-heading"><h2>本期周报</h2></div>
+      <p class="scope">暂无周报。可自选时段生成经营复盘。</p>
+      {% endif %}
+    </section>
+
+    <section id="analysis" class="panel">
+      <div class="panel-heading"><h2>自选时段复盘</h2></div>
+      <p class="scope">数据覆盖 {{ first }} 至 {{ last }}</p>
+      <form method="post" action="{{ base }}/tasks" id="analysis-form" class="{{ 'secondary-cta' if latest else 'primary' }}-form" data-dates-valid="{{ 'true' if valid else 'false' }}">
+        <input type="hidden" name="token" value="{{ token }}">
+        <label>起始日期<input type="date" name="start" min="{{ first }}" max="{{ last }}" value="{{ start }}" required></label>
+        <label>截止日期<input type="date" name="end" min="{{ first }}" max="{{ last }}" value="{{ end }}" required></label>
+        <p role="status" class="{{ 'is-error' if not valid else 'is-warning' if brief else '' }}">{{ message }}</p>
+        {% for message in messages %}
+          <p class="notice" role="alert">{{ message }}</p>
+        {% endfor %}
+        {% if mode not in modes %}
+          <p class="notice" role="alert" id="unavailable-mode">{{ sources.get(mode, '原分析方式') }}当前不可用，请重新选择分析方式。</p>
+        {% endif %}
+        <button {% if not valid or mode not in modes %}disabled{% endif %}>{{ '生成本期简报' if brief else '生成复盘报告' }}</button>
+        {% if config.CODEX_ENABLED or config.DEEPSEEK_ENABLED or mode not in modes %}
+          <details class="engine-picker" {% if mode not in modes %}open{% endif %}>
+            <summary>
+              <span>分析引擎：<strong id="engine-label">{{ sources.get(mode, '待选择') }}</strong></span>
+              <span class="engine-toggle">切换 <span aria-hidden="true">▾</span></span>
+            </summary>
+            <div class="engine-picker-body">
+              <label>分析方式<select name="mode" required>
+                {% if mode not in modes %}<option value="" selected disabled>请选择分析方式</option>{% endif %}
+                {% for key, label in sources.items() %}
+                  {% if key in modes or (key == 'deepseek' and config.DEEPSEEK_ENABLED) %}
+                    <option value="{{ key }}" {% if key not in modes %}disabled{% elif key == mode %}selected{% endif %}>{{ label }}{{ ' · 待配置' if key not in modes }}</option>
+                  {% endif %}
+                {% endfor %}
+              </select></label>
+              {% if 'deepseek' in modes %}<p class="note">DeepSeek 使用官方 API 余额，按实际用量计费。</p>{% endif %}
+            </div>
+          </details>
+        {% else %}
+          <input type="hidden" name="mode" value="simulation">
+          <span class="engine-static">当前模式：模拟分析</span>
+        {% endif %}
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading"><h2>往期周报</h2></div>
+      <div class="list-group">
+      {% for monday, versions in weeks.items() %}
+        {% set rep = versions.values()|first %}
+        {% set wk_region = rep.metrics.region %}
+        {% set current = wk_region.current %}
+        <a class="list-row" href="{{ base }}/weekly?week={{ monday }}">
+          <span class="list-stack">
+            <span class="list-main">
+              <span>{{ current.daily|span }}</span>
+              {% if loop.first %}<span class="badge-new">最新</span>{% endif %}
+            </span>
+            {% if rep.focus %}
+              {% set wf = rep.metrics[rep.focus] %}
+              <span class="list-focus">{{ wf.name }}{% if wf.delta.quantity %} {{ '少售' if wf.delta.quantity < 0 else '多售' }} {{ wf.delta.quantity|abs|number }} {{ wf.unit }}{% endif %}</span>
+            {% endif %}
+          </span>
+          <span class="list-right">
+            {% if wk_region.rate is not none %}
+              <span class="list-delta {{ 'is-up' if wk_region.rate > 0 else 'is-flat' if wk_region.rate == 0 else '' }}">{{ '↓' if wk_region.rate < 0 else '↑' if wk_region.rate > 0 else '持平' }} {{ wk_region.rate|abs|number }}%</span>
+            {% endif %}
+            <b>{% if current.amount is none %}无数据{% else %}{{ '已入账 ' if current.missing }}¥{{ current.amount|number }}{% endif %} ›</b>
+          </span>
+        </a>
+      {% else %}
+        <p class="scope">暂无可查看的周报</p>
+      {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel" id="tasks">
+      <div class="panel-heading"><h2>复盘记录</h2></div>
+      {% macro task_rows(items) %}
+      <div class="list-group">
+      {% for task in items %}
+        <a class="list-row" href="{{ base }}/tasks/{{ task.id }}">
+          <span class="list-main">
+            <span class="status-dot is-{{ task.status }}" aria-hidden="true"></span>
+            <span class="task-id">#{{ task.id }} ·</span>
+            <span>{{ task.start[5:] }} 至 {{ task.end[5:] }}</span>
+            <span class="list-sub">{{ sources[task.mode] }}</span>
+          </span>
+          <b>{{ '查看报告' if task.status == 'done' else status[task.status] }} ›</b>
+        </a>
+      {% else %}
+        <p class="scope">暂未发起自选时段复盘</p>
+      {% endfor %}
+      </div>
+      {% endmacro %}
+      {{ task_rows(recent[:5]) }}
+      {% if recent|length > 5 %}
+        <details class="history">
+          <summary>更早的任务（{{ recent|length - 5 }}）</summary>
+          {{ task_rows(recent[5:]) }}
+        </details>
+      {% endif %}
+    </section>
+  </div>
+</main>
+</body>
+</html>

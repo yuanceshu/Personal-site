@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if task.status != 'failed' %}<meta http-equiv="refresh" content="2">{% endif %}
+  <title>{{ brand }} · {{ status[task.status] }}</title>
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/report.css">
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/console.css">
+</head>
+<body>
+{% include 'header.html' %}
+<main class="wrap">
+  <div class="report-source">
+    <a class="back-link" href="{{ base }}/">← 返回总览</a>
+    <span class="demo">{{ sources[task.mode] }} · 示例数据</span>
+  </div>
+  <section class="panel task-card {{ 'is-failed' if task.status == 'failed' else '' }}">
+    {% if task.status == 'failed' %}
+      <div class="task-failed-icon" aria-hidden="true">!</div>
+      <h1>复盘报告未能生成</h1>
+      <span class="task-period">{{ task.start }} 至 {{ task.end }}</span>
+      <p class="notice">{{ task.error }}</p>
+      <a class="primary" href="{{ retry_url }}">重新提交</a>
+    {% else %}
+      <div class="wave-loader" aria-hidden="true"><span></span><span></span></div>
+      <h1>正在生成经营复盘</h1>
+      <span class="task-period">{{ task.start }} 至 {{ task.end }}</span>
+      <p class="scope">系统正在核算所选周期的门店实绩并整理核心结论，完成后将自动呈现报告。</p>
+    {% endif %}
+  </section>
+</main>
+</body>
+</html>

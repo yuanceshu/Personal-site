@@ -104,6 +104,7 @@ npm run build
 /works/demos/finance-assistant  云川财务智能体
 /works/demos/medical-ai  明川医院 AI 就医助手
 /works/demos/heating  和煦供暖 AI 服务助手（已接入 Demo 合集）
+/works/demos/retail-analysis  水一方经营分析助手
 /works/ui-lab  UI 实验室（8组19个桌面案例）
 /works/ui-lab/[experiment]  双版本截图对照
 /works/ui-lab/[experiment]/[variant]  单版本冻结交互查看器
@@ -111,6 +112,8 @@ npm run build
 ```
 
 主站通过 `JINGMIANSEN_SITE_URL` 提供静眠森单向外链，并把历史 `/works/jingmiansen/*` 地址永久 308 到独立站。链接设置 `referrerPolicy="no-referrer"`；主站不再包含静眠森页面、素材、聊天 API 或 Host 判断代理。
+
+水一方控台由主站的 Route Handler 代理。浏览器只访问主站，登录 Cookie 限定在作品路径内。Preview 部署单独设置 `RETAIL_PREVIEW_AGENT_URL` 指向实验服务的 Preview 地址，并在实验服务的 Trusted Sources 中只允许主站 Preview 访问 Preview。服务端使用 Vercel OIDC 短期令牌与原有 `EXPERIMENT_AGENT_TOKEN`。生产和本地使用 `EXPERIMENT_AGENT_URL`，存储和模型配置见 [实验服务](../../services/experiment-agents/README.md)。
 
 ## 本地开发
 

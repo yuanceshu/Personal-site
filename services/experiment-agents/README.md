@@ -26,9 +26,15 @@ uv run uvicorn experiment_agents.app:app --host 127.0.0.1 --port 8002 --no-acces
 
 当前本机已配置 MiniMax-M3 用于真实联调；没有配置模型时，自定义需求返回服务不可用。三个前端预设案例无需启动本服务即可体验；预设案例修改正文或理解字段后走真实接口，不能当作实时模型效果。
 
+## 水一方经营分析助手
+
+主站通过 `POST /works/retail-analysis` 请求控台页面和日期校验。实验服务从模拟数据生成复盘，使用 `RETAIL_REDIS_URL` 存储登录状态和任务，使用 `RETAIL_DEEPSEEK_API_KEY` 调用 DeepSeek V4 Pro。未配置模型密钥时只提供模拟分析。两个变量均在服务端，独立于其他作品的 `LLM_*` 和 `KV_*`。
+
+本地连接回环地址的 Redis，设置 `RETAIL_LOCAL_WORKER=1` 后启动服务即可在进程内执行任务。Vercel 使用 `pyproject.toml` 中声明的私有队列消费者，消息只包含任务编号。预览和生产使用各自的环境前缀。退出清理历史，未退出会话在 12 小时后过期。任务超过 90 秒按失败处理。每环境每日最多 60 份复盘，其中最多 15 份实时分析。每来源每小时最多 12 份，每次登录最多 24 份。
+
 ## Vercel Preview
 
-Vercel Project 的 Root Directory 设为 `services/experiment-agents`。根 `app.py` 是 FastAPI 入口，`vercel.json` 固定 Singapore 区域和 75 秒 Function 上限；本服务没有数据库、Cron 或自定义域名。
+Vercel Project 的 Root Directory 设为 `services/experiment-agents`。根 `app.py` 是 FastAPI 入口，`vercel.json` 固定 Singapore 区域和 75 秒 Function 上限；水一方使用独立 Redis 和 Vercel Queues。
 
 当前已在 `main` 对应的 Production 和 Preview 配置；下次新项目仍建议先部署 Preview，再决定是否发布 Production：
 

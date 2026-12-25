@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand }} · 门店经营简报</title>
+  <script>
+  (function(){try{var t=localStorage.getItem('at-atmosphere');if(t==='coral'){t='cobalt';localStorage.setItem('at-atmosphere',t);}if(t&&t!=='cobalt'){document.documentElement.setAttribute('data-atmosphere',t);}}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/report.css">
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/console.css">
+</head>
+<body class="login-page">
+  <div class="at-ambient" aria-hidden="true">
+    <div class="at-blob at-blob-1"></div>
+    <div class="at-blob at-blob-2"></div>
+    <div class="at-blob at-blob-3"></div>
+  </div>
+  <div class="login-shell">
+    <section class="login-stage">
+      <div class="login-stage-top">
+        <div class="login-brand">
+          {% if brand == '水一方' %}
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14.5c2.2-2.2 4.3-2.2 6.5 0s4.3 2.2 6.5 0 3.2-1.8 5 0"/>
+                <path d="M3 10c2.2-2.2 4.3-2.2 6.5 0s4.3 2.2 6.5 0 3.2-1.8 5 0" opacity=".62"/>
+                <circle cx="17.5" cy="6.2" r="1.9" fill="#FF8F6B" stroke="none"/>
+              </svg>
+            </span>
+            <span class="brand-wordmark">
+              <span class="brand-name">{{ brand }}</span>
+              <span class="brand-en" aria-hidden="true">SEA F<span class="o-dot">O</span>RTUNE</span>
+            </span>
+          {% else %}
+            <span class="brand-mark" aria-hidden="true">{{ brand[0] }}</span>
+            <span class="brand-wordmark">
+              <span class="brand-name">{{ brand }}</span>
+            </span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="login-stage-hero">
+        <span class="login-stage-kicker">{{ area }}</span>
+        <h1>门店经营简报</h1>
+        <p>每周自动汇总各店销售实绩，定位关键波动品项，<br>辅助管理层快速决策。</p>
+        <div class="login-highlights" aria-hidden="true">
+          <span>周度实绩汇总</span>
+          <span>品项波动归因</span>
+          <span>门店对比趋势</span>
+        </div>
+      </div>
+
+      <div class="login-stage-foot">
+        <span>{% if brand == '水一方' %}美味源于天然 · 出色源自专业{% else %}{{ scope }}{% endif %}</span>
+      </div>
+
+      <svg class="login-waves" viewBox="0 0 720 220" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 150 C140 102 260 194 400 144 C530 98 620 162 720 130 L720 220 L0 220 Z" fill="rgba(255,255,255,0.28)"/>
+        <path d="M0 176 C160 134 290 212 450 164 C570 128 650 176 720 156 L720 220 L0 220 Z" fill="rgba(255,255,255,0.18)"/>
+        <path d="M0 128 C150 86 270 168 420 122 C560 78 640 132 720 108" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+      </svg>
+    </section>
+
+    <main class="login-panel">
+      <div class="login-card">
+        <div class="login-card-top">
+          <h2>账号登录</h2>
+          <span class="demo">演示环境</span>
+        </div>
+        <p class="login-card-sub">{{ scope }}</p>
+        <form method="post" action="{{ base }}/login" autocomplete="off">
+          <label>用户名<input type="text" value="demo" autocomplete="off"></label>
+          <label>密码<input type="password" value="demo2026" autocomplete="off"></label>
+          <button class="primary" type="submit">登录系统</button>
+        </form>
+        <p class="note">已预置演示账号，点击登录即可进入。</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

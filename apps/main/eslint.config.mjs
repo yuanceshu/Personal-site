@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/projects/ui-lab/**",
+    "public/projects/demos/retail-analysis/chart.js",
   ]),
 ]);
 

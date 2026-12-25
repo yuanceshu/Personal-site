@@ -21,19 +21,21 @@ test("current content categories map to stable work entities", () => {
     "medical-ai",
     "qintai-ticketing",
     "heating",
+    "retail-analysis",
   ]);
   assert.deepEqual(getWorksByCategory("teaching").map((work) => work.id), ["project-000"]);
   assert.deepEqual(getWorksByCategory("experiment").map((work) => work.id), [
     "ai-solution-lab",
     "ui-lab",
     "ai-life-comics",
+    "mahjong-tutorial",
   ]);
   assert.deepEqual(getWorksByCategory("creation").map((work) => work.id), ["jingmiansen"]);
   assert.equal(getWork("jingmiansen").linkType, "standalone-app");
 });
 
 test("every industry demo entry explains its usable capabilities", () => {
-  assert.equal(demos.length, 7);
+  assert.equal(demos.length, 8);
   for (const demo of demos) {
     assert.ok(demo.audience);
     assert.ok(demo.cover.label);

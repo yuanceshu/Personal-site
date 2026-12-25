@@ -1,0 +1,66 @@
+<script>
+(function(){try{var t=localStorage.getItem('at-atmosphere');if(t==='coral'){t='cobalt';localStorage.setItem('at-atmosphere',t);}if(t&&t!=='cobalt'){document.documentElement.setAttribute('data-atmosphere',t);}}catch(e){}})();
+</script>
+<div class="at-ambient" aria-hidden="true">
+  <div class="at-blob at-blob-1"></div>
+  <div class="at-blob at-blob-2"></div>
+  <div class="at-blob at-blob-3"></div>
+</div>
+<header class="site-header">
+  <div class="wrap top">
+    <a class="brand" href="{{ base }}/">
+      {% if brand == '水一方' %}
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 14.5c2.2-2.2 4.3-2.2 6.5 0s4.3 2.2 6.5 0 3.2-1.8 5 0"/>
+            <path d="M3 10c2.2-2.2 4.3-2.2 6.5 0s4.3 2.2 6.5 0 3.2-1.8 5 0" opacity=".62"/>
+            <circle cx="17.5" cy="6.2" r="1.9" fill="#FF8F6B" stroke="none"/>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">{{ brand }}</span>
+          <span class="brand-en" aria-hidden="true">SEA F<span class="o-dot">O</span>RTUNE</span>
+        </span>
+      {% else %}
+        <span class="brand-mark" aria-hidden="true">{{ brand[0] }}</span>
+        <span class="brand-wordmark">
+          <span class="brand-name">{{ brand }}</span>
+        </span>
+      {% endif %}
+      <span class="brand-sub">经营简报</span>
+    </a>
+    <nav class="navigation" aria-label="主导航">
+      <a href="{{ base }}/" {% if request.endpoint == 'index' and not reports %}aria-current="page"{% endif %}>总览</a>
+      <a href="{{ base }}/weekly" {% if reports %}aria-current="page"{% endif %}>经营周报</a>
+      <a href="{{ base }}/#analysis" {% if temporary or request.endpoint == 'task_page' %}aria-current="page"{% endif %}>自选复盘</a>
+    </nav>
+    <div class="account">
+      <div class="at-theme-pills" role="group" aria-label="界面氛围主题">
+        <button type="button" class="at-dot-btn is-active" data-set-theme="cobalt" aria-label="海雾钴蓝" title="海雾钴蓝"></button>
+        <button type="button" class="at-dot-btn" data-set-theme="teal" aria-label="海岸青翠" title="海岸青翠"></button>
+        <button type="button" class="at-dot-btn" data-set-theme="graphite" aria-label="曜石石墨" title="曜石石墨"></button>
+      </div>
+      <span class="account-area">{{ area }}</span>
+      <form method="post" action="{{ base }}/logout"><button type="submit">退出</button></form>
+    </div>
+  </div>
+</header>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.at-dot-btn');
+  function apply(theme){
+    if(theme && theme !== 'cobalt'){ document.documentElement.setAttribute('data-atmosphere', theme); }
+    else { document.documentElement.removeAttribute('data-atmosphere'); theme = 'cobalt'; }
+    btns.forEach(function(b){ b.classList.toggle('is-active', b.getAttribute('data-set-theme') === theme); });
+    try{ localStorage.setItem('at-atmosphere', theme); }catch(e){}
+    window.dispatchEvent(new CustomEvent('atelier:themechange', { detail: theme }));
+  }
+  var saved = 'cobalt';
+  try{ saved = localStorage.getItem('at-atmosphere') || 'cobalt'; }catch(e){}
+  if(saved === 'coral'){ saved = 'cobalt'; }
+  btns.forEach(function(b){
+    b.classList.toggle('is-active', b.getAttribute('data-set-theme') === saved);
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-set-theme')); });
+  });
+})();
+</script>

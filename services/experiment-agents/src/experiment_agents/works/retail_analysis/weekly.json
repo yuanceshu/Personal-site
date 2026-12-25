@@ -1,0 +1,2096 @@
+{
+  "2026-12-21": {
+    "metrics": {
+      "region": {
+        "name": "区域合计",
+        "unit": null,
+        "current": {
+          "amount": 81000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-14",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-15",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-16",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-17",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-18",
+              "amount": 11000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-19",
+              "amount": 13000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-20",
+              "amount": 13800,
+              "quantity": null
+            }
+          ]
+        },
+        "previous": {
+          "amount": 90000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 12600,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 16200,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 18000,
+              "quantity": null
+            }
+          ]
+        },
+        "delta": {
+          "amount": -9000
+        },
+        "rate": -10.0
+      },
+      "a": {
+        "name": "甲店",
+        "unit": null,
+        "current": {
+          "amount": 40000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-14",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-15",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-16",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-17",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-18",
+              "amount": 5600,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-19",
+              "amount": 7200,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-20",
+              "amount": 8000,
+              "quantity": null
+            }
+          ]
+        },
+        "previous": {
+          "amount": 40000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 5600,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 7200,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 8000,
+              "quantity": null
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0
+        },
+        "rate": 0.0
+      },
+      "a.gift": {
+        "name": "甲店 · 海味礼盒",
+        "unit": "盒",
+        "current": {
+          "amount": 20000,
+          "quantity": 100,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-14",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-15",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-16",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-17",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-18",
+              "amount": 2800,
+              "quantity": 14
+            },
+            {
+              "date": "2026-12-19",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-20",
+              "amount": 4000,
+              "quantity": 20
+            }
+          ]
+        },
+        "previous": {
+          "amount": 20000,
+          "quantity": 100,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 2800,
+              "quantity": 14
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 4000,
+              "quantity": 20
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0,
+          "quantity": 0,
+          "price": 0.0
+        },
+        "rate": 0.0
+      },
+      "a.squid": {
+        "name": "甲店 · 现烤鱿鱼丝",
+        "unit": "千克",
+        "current": {
+          "amount": 20000,
+          "quantity": 200,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-14",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-15",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-16",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-17",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-18",
+              "amount": 2800,
+              "quantity": 28
+            },
+            {
+              "date": "2026-12-19",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-20",
+              "amount": 4000,
+              "quantity": 40
+            }
+          ]
+        },
+        "previous": {
+          "amount": 20000,
+          "quantity": 200,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 2800,
+              "quantity": 28
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 4000,
+              "quantity": 40
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0,
+          "quantity": 0,
+          "price": 0.0
+        },
+        "rate": 0.0
+      },
+      "b": {
+        "name": "乙店",
+        "unit": null,
+        "current": {
+          "amount": 41000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-14",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-15",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-16",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-17",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-18",
+              "amount": 5400,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-19",
+              "amount": 5800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-20",
+              "amount": 5800,
+              "quantity": null
+            }
+          ]
+        },
+        "previous": {
+          "amount": 50000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 7000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 9000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 10000,
+              "quantity": null
+            }
+          ]
+        },
+        "delta": {
+          "amount": -9000
+        },
+        "rate": -18.0
+      },
+      "b.gift": {
+        "name": "乙店 · 海味礼盒",
+        "unit": "盒",
+        "current": {
+          "amount": 20000,
+          "quantity": 100,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-14",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-15",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-16",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-17",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-18",
+              "amount": 2800,
+              "quantity": 14
+            },
+            {
+              "date": "2026-12-19",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-20",
+              "amount": 4000,
+              "quantity": 20
+            }
+          ]
+        },
+        "previous": {
+          "amount": 20000,
+          "quantity": 100,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 2800,
+              "quantity": 14
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 4000,
+              "quantity": 20
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0,
+          "quantity": 0,
+          "price": 0.0
+        },
+        "rate": 0.0
+      },
+      "b.squid": {
+        "name": "乙店 · 现烤鱿鱼丝",
+        "unit": "千克",
+        "current": {
+          "amount": 21000,
+          "quantity": 210,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-14",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-15",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-16",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-17",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-18",
+              "amount": 2600,
+              "quantity": 26
+            },
+            {
+              "date": "2026-12-19",
+              "amount": 2200,
+              "quantity": 22
+            },
+            {
+              "date": "2026-12-20",
+              "amount": 1800,
+              "quantity": 18
+            }
+          ]
+        },
+        "previous": {
+          "amount": 30000,
+          "quantity": 300,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 4200,
+              "quantity": 42
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 5400,
+              "quantity": 54
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 6000,
+              "quantity": 60
+            }
+          ]
+        },
+        "delta": {
+          "amount": -9000,
+          "quantity": -90,
+          "price": 0.0
+        },
+        "rate": -30.0
+      }
+    },
+    "versions": {
+      "6": {
+        "stores": [
+          "a",
+          "b"
+        ],
+        "findings": {
+          "b.squid": {
+            "focus": "b.squid",
+            "method": "squid_supply",
+            "evidence": {
+              "amount": "down",
+              "quantity": "down",
+              "price": "flat"
+            },
+            "action": {
+              "product": "squid",
+              "conditions": {
+                "amount": "down",
+                "quantity": "down",
+                "price": "flat"
+              },
+              "daily": "quantity",
+              "title": "核查现烤出炉与售罄时段",
+              "brief": "对照回落日期的出炉频次、售罄节点及营业时段，排查断货或供应不足。",
+              "check": "建议门店对照上述日期的出炉频次、售罄节点及营业时段，排查断货或供应不足；若供应正常，进一步核查同期客流与促销排期。",
+              "fallback": "若门店缺少出炉及售罄台账，请先行补录核实。"
+            },
+            "changes": [
+              {
+                "date": "2026-12-18",
+                "quantity": -16,
+                "amount": -1600
+              },
+              {
+                "date": "2026-12-19",
+                "quantity": -32,
+                "amount": -3200
+              },
+              {
+                "date": "2026-12-20",
+                "quantity": -42,
+                "amount": -4200
+              }
+            ],
+            "declines": [
+              {
+                "date": "2026-12-18",
+                "quantity": 16
+              },
+              {
+                "date": "2026-12-19",
+                "quantity": 32
+              },
+              {
+                "date": "2026-12-20",
+                "quantity": 42
+              }
+            ],
+            "rates": {
+              "amount": -30.0,
+              "quantity": -30.0,
+              "price": 0.0
+            },
+            "split": null,
+            "peaks": [
+              "2026-12-20"
+            ],
+            "peak": 42,
+            "peak_share": 46.7,
+            "explains_total": true,
+            "priority_reason": "唯一出现销售额变化的可比商品"
+          }
+        },
+        "focus": "b.squid",
+        "analysis_version": "15cd5e086ab7f3cb34efbb5863547a1fdba03e36e17e204a43b9a1fdfe3a1b1d",
+        "contributions": {
+          "a": -0.0,
+          "b": 100.0
+        },
+        "offsets": [],
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "trend",
+                "ref": "b.squid"
+              }
+            ],
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              }
+            ],
+            [
+              {
+                "type": "action",
+                "ref": "b.squid"
+              }
+            ]
+          ]
+        },
+        "layout_version": "891f4abaa321422fadefdd0ae59af08735449cd145b33466cab8489964571453",
+        "action_groups": [
+          [
+            "b.squid"
+          ]
+        ]
+      },
+      "4": {
+        "stores": [
+          "a",
+          "b"
+        ],
+        "findings": {
+          "b.squid": {
+            "focus": "b.squid",
+            "method": "squid_supply",
+            "evidence": {
+              "amount": "down",
+              "quantity": "down",
+              "price": "flat"
+            },
+            "action": {
+              "product": "squid",
+              "conditions": {
+                "amount": "down",
+                "quantity": "down",
+                "price": "flat"
+              },
+              "daily": "quantity",
+              "title": "核对出炉和售罄时间",
+              "brief": "对照减量日期核对出炉、售罄和营业时间。",
+              "check": "请店长对照这些日期的出炉记录、售罄时间和营业时段。若供应正常，再核对客流和活动安排。",
+              "fallback": "若缺少出炉或售罄记录，先补查门店记录。"
+            },
+            "changes": [
+              {
+                "date": "2026-12-18",
+                "quantity": -16,
+                "amount": -1600
+              },
+              {
+                "date": "2026-12-19",
+                "quantity": -32,
+                "amount": -3200
+              },
+              {
+                "date": "2026-12-20",
+                "quantity": -42,
+                "amount": -4200
+              }
+            ],
+            "declines": [
+              {
+                "date": "2026-12-18",
+                "quantity": 16
+              },
+              {
+                "date": "2026-12-19",
+                "quantity": 32
+              },
+              {
+                "date": "2026-12-20",
+                "quantity": 42
+              }
+            ],
+            "rates": {
+              "amount": -30.0,
+              "quantity": -30.0,
+              "price": 0.0
+            },
+            "split": null,
+            "peaks": [
+              "2026-12-20"
+            ],
+            "peak": 42,
+            "peak_share": 46.7,
+            "explains_total": true,
+            "priority_reason": "唯一出现销售额变化的可比商品"
+          }
+        },
+        "focus": "b.squid",
+        "analysis_version": "2b09f9a15c94b21b4e32c4357f3178bd81f9306f6c8590b115c568246aebffba",
+        "contributions": {
+          "a": -0.0,
+          "b": 100.0
+        },
+        "offsets": [],
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "trend",
+                "ref": "b.squid"
+              }
+            ],
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              }
+            ],
+            [
+              {
+                "type": "action",
+                "ref": "b.squid"
+              }
+            ]
+          ]
+        },
+        "layout_version": "891f4abaa321422fadefdd0ae59af08735449cd145b33466cab8489964571453",
+        "action_groups": [
+          [
+            "b.squid"
+          ]
+        ]
+      },
+      "2": {
+        "stores": [
+          "a",
+          "b"
+        ],
+        "findings": {
+          "b.squid": {
+            "focus": "b.squid",
+            "method": "squid_supply",
+            "evidence": {
+              "amount": "down",
+              "quantity": "down",
+              "price": "flat"
+            },
+            "action": {
+              "product": "squid",
+              "conditions": {
+                "amount": "down",
+                "quantity": "down",
+                "price": "flat"
+              },
+              "daily": "quantity",
+              "title": "核对出炉和售罄时间",
+              "check": "请店长对照这些日期的出炉记录、售罄时间和营业时段。若供应正常，再核对客流和活动安排。",
+              "fallback": "若缺少出炉或售罄记录，先补查门店记录。"
+            },
+            "declines": [
+              {
+                "date": "2026-12-18",
+                "quantity": 16
+              },
+              {
+                "date": "2026-12-19",
+                "quantity": 32
+              },
+              {
+                "date": "2026-12-20",
+                "quantity": 42
+              }
+            ],
+            "explains_total": true
+          }
+        },
+        "focus": "b.squid",
+        "analysis_version": "a4b8de19c0852b78eb3f9f23daa51bd91c50d34357e17e8386c4e044fbf82050",
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "trend",
+                "ref": "b.squid"
+              },
+              {
+                "type": "action",
+                "ref": "b.squid"
+              }
+            ],
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              }
+            ]
+          ]
+        },
+        "layout_version": "7b1785182433dffab62d1b88c4450a28dcb726e2bb565bd140c94f1f4613553b"
+      },
+      "legacy": {
+        "focus": "b.squid",
+        "blocks": [
+          "trend",
+          "action",
+          "stores"
+        ],
+        "stores": [
+          "a",
+          "b"
+        ],
+        "action": {
+          "product": "squid",
+          "title": "核对出炉和售罄时间",
+          "check": "请店长对照这些日期的出炉记录和售罄时间，核实营业中是否有断档。",
+          "followup": "若供应正常，再核对同一时段的客流和活动安排。"
+        },
+        "declines": [
+          {
+            "date": "2026-12-18",
+            "quantity": 16
+          },
+          {
+            "date": "2026-12-19",
+            "quantity": 32
+          },
+          {
+            "date": "2026-12-20",
+            "quantity": 42
+          }
+        ],
+        "explains_total": true,
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "trend",
+                "ref": "b.squid"
+              },
+              {
+                "type": "action",
+                "ref": "b.squid"
+              }
+            ],
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              }
+            ]
+          ]
+        },
+        "findings": {
+          "b.squid": {
+            "focus": "b.squid",
+            "action": {
+              "product": "squid",
+              "title": "核对出炉和售罄时间",
+              "check": "请店长对照这些日期的出炉记录和售罄时间，核实营业中是否有断档。",
+              "followup": "若供应正常，再核对同一时段的客流和活动安排。"
+            },
+            "explains_total": true,
+            "declines": [
+              {
+                "date": "2026-12-18",
+                "quantity": 16
+              },
+              {
+                "date": "2026-12-19",
+                "quantity": 32
+              },
+              {
+                "date": "2026-12-20",
+                "quantity": 42
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "2026-12-14": {
+    "metrics": {
+      "region": {
+        "name": "区域合计",
+        "unit": null,
+        "current": {
+          "amount": 90000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 10800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 12600,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 16200,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 18000,
+              "quantity": null
+            }
+          ]
+        },
+        "previous": {
+          "amount": 100000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-11-30",
+              "amount": 12000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-01",
+              "amount": 12000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-02",
+              "amount": 12000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-03",
+              "amount": 12000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-04",
+              "amount": 14000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-05",
+              "amount": 18000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-06",
+              "amount": 20000,
+              "quantity": null
+            }
+          ]
+        },
+        "delta": {
+          "amount": -10000
+        },
+        "rate": -10.0
+      },
+      "a": {
+        "name": "甲店",
+        "unit": null,
+        "current": {
+          "amount": 40000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 4800,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 5600,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 7200,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 8000,
+              "quantity": null
+            }
+          ]
+        },
+        "previous": {
+          "amount": 50000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-11-30",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-01",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-02",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-03",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-04",
+              "amount": 7000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-05",
+              "amount": 9000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-06",
+              "amount": 10000,
+              "quantity": null
+            }
+          ]
+        },
+        "delta": {
+          "amount": -10000
+        },
+        "rate": -20.0
+      },
+      "a.gift": {
+        "name": "甲店 · 海味礼盒",
+        "unit": "盒",
+        "current": {
+          "amount": 20000,
+          "quantity": 100,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 2800,
+              "quantity": 14
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 4000,
+              "quantity": 20
+            }
+          ]
+        },
+        "previous": {
+          "amount": 30000,
+          "quantity": 150,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-11-30",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-01",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-02",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-03",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-04",
+              "amount": 4200,
+              "quantity": 21
+            },
+            {
+              "date": "2026-12-05",
+              "amount": 5400,
+              "quantity": 27
+            },
+            {
+              "date": "2026-12-06",
+              "amount": 6000,
+              "quantity": 30
+            }
+          ]
+        },
+        "delta": {
+          "amount": -10000,
+          "quantity": -50,
+          "price": 0.0
+        },
+        "rate": -33.333333333333336
+      },
+      "a.squid": {
+        "name": "甲店 · 现烤鱿鱼丝",
+        "unit": "千克",
+        "current": {
+          "amount": 20000,
+          "quantity": 200,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 2800,
+              "quantity": 28
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 4000,
+              "quantity": 40
+            }
+          ]
+        },
+        "previous": {
+          "amount": 20000,
+          "quantity": 200,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-11-30",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-01",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-02",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-03",
+              "amount": 2400,
+              "quantity": 24
+            },
+            {
+              "date": "2026-12-04",
+              "amount": 2800,
+              "quantity": 28
+            },
+            {
+              "date": "2026-12-05",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-06",
+              "amount": 4000,
+              "quantity": 40
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0,
+          "quantity": 0,
+          "price": 0.0
+        },
+        "rate": 0.0
+      },
+      "b": {
+        "name": "乙店",
+        "unit": null,
+        "current": {
+          "amount": 50000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 7000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 9000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 10000,
+              "quantity": null
+            }
+          ]
+        },
+        "previous": {
+          "amount": 50000,
+          "quantity": null,
+          "price": null,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-11-30",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-01",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-02",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-03",
+              "amount": 6000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-04",
+              "amount": 7000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-05",
+              "amount": 9000,
+              "quantity": null
+            },
+            {
+              "date": "2026-12-06",
+              "amount": 10000,
+              "quantity": null
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0
+        },
+        "rate": 0.0
+      },
+      "b.gift": {
+        "name": "乙店 · 海味礼盒",
+        "unit": "盒",
+        "current": {
+          "amount": 20000,
+          "quantity": 100,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 2800,
+              "quantity": 14
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 4000,
+              "quantity": 20
+            }
+          ]
+        },
+        "previous": {
+          "amount": 20000,
+          "quantity": 100,
+          "price": 200.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-11-30",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-01",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-02",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-03",
+              "amount": 2400,
+              "quantity": 12
+            },
+            {
+              "date": "2026-12-04",
+              "amount": 2800,
+              "quantity": 14
+            },
+            {
+              "date": "2026-12-05",
+              "amount": 3600,
+              "quantity": 18
+            },
+            {
+              "date": "2026-12-06",
+              "amount": 4000,
+              "quantity": 20
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0,
+          "quantity": 0,
+          "price": 0.0
+        },
+        "rate": 0.0
+      },
+      "b.squid": {
+        "name": "乙店 · 现烤鱿鱼丝",
+        "unit": "千克",
+        "current": {
+          "amount": 30000,
+          "quantity": 300,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-12-07",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-08",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-09",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-10",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-11",
+              "amount": 4200,
+              "quantity": 42
+            },
+            {
+              "date": "2026-12-12",
+              "amount": 5400,
+              "quantity": 54
+            },
+            {
+              "date": "2026-12-13",
+              "amount": 6000,
+              "quantity": 60
+            }
+          ]
+        },
+        "previous": {
+          "amount": 30000,
+          "quantity": 300,
+          "price": 100.0,
+          "missing": [],
+          "daily": [
+            {
+              "date": "2026-11-30",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-01",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-02",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-03",
+              "amount": 3600,
+              "quantity": 36
+            },
+            {
+              "date": "2026-12-04",
+              "amount": 4200,
+              "quantity": 42
+            },
+            {
+              "date": "2026-12-05",
+              "amount": 5400,
+              "quantity": 54
+            },
+            {
+              "date": "2026-12-06",
+              "amount": 6000,
+              "quantity": 60
+            }
+          ]
+        },
+        "delta": {
+          "amount": 0,
+          "quantity": 0,
+          "price": 0.0
+        },
+        "rate": 0.0
+      }
+    },
+    "versions": {
+      "5": {
+        "stores": [
+          "a",
+          "b"
+        ],
+        "findings": {
+          "a.gift": {
+            "focus": "a.gift",
+            "method": "gift_orders",
+            "evidence": {
+              "amount": "down",
+              "quantity": "down",
+              "price": "flat"
+            },
+            "action": {
+              "product": "gift",
+              "conditions": {
+                "amount": "down",
+                "quantity": "down",
+                "price": "flat"
+              },
+              "title": "核查团购与节庆大单口径",
+              "brief": "核实团购是否并入日常销售，拆分两期团购及节庆大单后复核常规零售表现。",
+              "check": "建议门店核实团购订单是否并入日常销售；若已计入，请拆分两期团购及节庆大单，单独评估常规零售表现。",
+              "fallback": "若暂无细分订单明细，请优先核对销售渠道归属。"
+            },
+            "changes": [
+              {
+                "date": "2026-12-07",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-08",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-09",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-10",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-11",
+                "quantity": -7,
+                "amount": -1400
+              },
+              {
+                "date": "2026-12-12",
+                "quantity": -9,
+                "amount": -1800
+              },
+              {
+                "date": "2026-12-13",
+                "quantity": -10,
+                "amount": -2000
+              }
+            ],
+            "declines": [
+              {
+                "date": "2026-12-07",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-08",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-09",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-10",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-11",
+                "quantity": 7
+              },
+              {
+                "date": "2026-12-12",
+                "quantity": 9
+              },
+              {
+                "date": "2026-12-13",
+                "quantity": 10
+              }
+            ],
+            "rates": {
+              "amount": -33.33,
+              "quantity": -33.33,
+              "price": 0.0
+            },
+            "split": null,
+            "peaks": [
+              "2026-12-13"
+            ],
+            "peak": 10,
+            "peak_share": 20.0,
+            "explains_total": true,
+            "priority_reason": "唯一出现销售额变化的可比商品"
+          }
+        },
+        "focus": "a.gift",
+        "analysis_version": "15cd5e086ab7f3cb34efbb5863547a1fdba03e36e17e204a43b9a1fdfe3a1b1d",
+        "contributions": {
+          "a": 100.0,
+          "b": -0.0
+        },
+        "offsets": [],
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              }
+            ],
+            [
+              {
+                "type": "trend",
+                "ref": "a.gift"
+              }
+            ],
+            [
+              {
+                "type": "action",
+                "ref": "a.gift"
+              }
+            ]
+          ]
+        },
+        "layout_version": "891f4abaa321422fadefdd0ae59af08735449cd145b33466cab8489964571453",
+        "action_groups": [
+          [
+            "a.gift"
+          ]
+        ]
+      },
+      "3": {
+        "stores": [
+          "a",
+          "b"
+        ],
+        "findings": {
+          "a.gift": {
+            "focus": "a.gift",
+            "method": "gift_orders",
+            "evidence": {
+              "amount": "down",
+              "quantity": "down",
+              "price": "flat"
+            },
+            "action": {
+              "product": "gift",
+              "conditions": {
+                "amount": "down",
+                "quantity": "down",
+                "price": "flat"
+              },
+              "title": "核对团购和节庆订单",
+              "brief": "先确认团购是否计入门店销售，再核对两期团购和节庆订单。",
+              "check": "请店长先确认团购是否计入门店销售。若计入，单列两期团购和节庆订单，再比较日常礼盒销量。",
+              "fallback": "若缺少订单明细，先核对渠道归属。"
+            },
+            "changes": [
+              {
+                "date": "2026-12-07",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-08",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-09",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-10",
+                "quantity": -6,
+                "amount": -1200
+              },
+              {
+                "date": "2026-12-11",
+                "quantity": -7,
+                "amount": -1400
+              },
+              {
+                "date": "2026-12-12",
+                "quantity": -9,
+                "amount": -1800
+              },
+              {
+                "date": "2026-12-13",
+                "quantity": -10,
+                "amount": -2000
+              }
+            ],
+            "declines": [
+              {
+                "date": "2026-12-07",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-08",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-09",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-10",
+                "quantity": 6
+              },
+              {
+                "date": "2026-12-11",
+                "quantity": 7
+              },
+              {
+                "date": "2026-12-12",
+                "quantity": 9
+              },
+              {
+                "date": "2026-12-13",
+                "quantity": 10
+              }
+            ],
+            "rates": {
+              "amount": -33.33,
+              "quantity": -33.33,
+              "price": 0.0
+            },
+            "split": null,
+            "peaks": [
+              "2026-12-13"
+            ],
+            "peak": 10,
+            "peak_share": 20.0,
+            "explains_total": true,
+            "priority_reason": "唯一出现销售额变化的可比商品"
+          }
+        },
+        "focus": "a.gift",
+        "analysis_version": "2b09f9a15c94b21b4e32c4357f3178bd81f9306f6c8590b115c568246aebffba",
+        "contributions": {
+          "a": 100.0,
+          "b": -0.0
+        },
+        "offsets": [],
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              }
+            ],
+            [
+              {
+                "type": "trend",
+                "ref": "a.gift"
+              }
+            ],
+            [
+              {
+                "type": "action",
+                "ref": "a.gift"
+              }
+            ]
+          ]
+        },
+        "layout_version": "891f4abaa321422fadefdd0ae59af08735449cd145b33466cab8489964571453",
+        "action_groups": [
+          [
+            "a.gift"
+          ]
+        ]
+      },
+      "1": {
+        "stores": [
+          "a",
+          "b"
+        ],
+        "findings": {
+          "a.gift": {
+            "focus": "a.gift",
+            "method": "gift_orders",
+            "evidence": {
+              "amount": "down",
+              "quantity": "down",
+              "price": "flat"
+            },
+            "action": {
+              "product": "gift",
+              "conditions": {
+                "amount": "down",
+                "quantity": "down",
+                "price": "flat"
+              },
+              "title": "核对团购和节庆订单",
+              "check": "请店长先确认团购是否计入门店销售。若计入，单列两期团购和节庆订单，再比较日常礼盒销量。",
+              "fallback": "若缺少订单明细，先核对渠道归属。"
+            },
+            "explains_total": true
+          }
+        },
+        "focus": "a.gift",
+        "analysis_version": "a4b8de19c0852b78eb3f9f23daa51bd91c50d34357e17e8386c4e044fbf82050",
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              },
+              {
+                "type": "action",
+                "ref": "a.gift"
+              }
+            ]
+          ]
+        },
+        "layout_version": "7b1785182433dffab62d1b88c4450a28dcb726e2bb565bd140c94f1f4613553b"
+      },
+      "legacy": {
+        "focus": "a.gift",
+        "blocks": [
+          "stores",
+          "action"
+        ],
+        "stores": [
+          "a",
+          "b"
+        ],
+        "action": {
+          "product": "gift",
+          "title": "核对团购和节庆订单",
+          "check": "请店长对照两周的礼盒订单，查上周是否有集中采购或节庆活动。",
+          "followup": "若有大单，单独列出后再比较日常礼盒销量。"
+        },
+        "explains_total": true,
+        "layout": {
+          "summary_evidence": true,
+          "rows": [
+            [
+              {
+                "type": "stores",
+                "ref": "region"
+              },
+              {
+                "type": "action",
+                "ref": "a.gift"
+              }
+            ]
+          ]
+        },
+        "findings": {
+          "a.gift": {
+            "focus": "a.gift",
+            "action": {
+              "product": "gift",
+              "title": "核对团购和节庆订单",
+              "check": "请店长对照两周的礼盒订单，查上周是否有集中采购或节庆活动。",
+              "followup": "若有大单，单独列出后再比较日常礼盒销量。"
+            },
+            "explains_total": true
+          }
+        }
+      }
+    }
+  }
+}

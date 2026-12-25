@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 from fastapi.responses import StreamingResponse
 from fastapi.exceptions import RequestValidationError
 from .config import Settings
+from .works.retail_analysis.console import router as retail_router
 from .works.ai_solution_lab.schemas import LabRequest, LabResponse
 from .works.ai_solution_lab.workflow import WorkflowError, run_stage
 from .works.island_travel.schemas import ChatRequest, ChatResponse
@@ -79,6 +80,7 @@ class RequestBoundary:
             "/works/medical-ai/chat",
             "/works/finance-assistant/chat",
             "/works/heating/chat",
+            "/works/retail-analysis",
         }:
             return await reject(404, "not_found")
         headers = dict(scope["headers"])
@@ -125,6 +127,7 @@ def create_app(settings: Settings | None = None, runner=run_stage, travel_runner
         return JSONResponse({"error": "invalid_request"}, status_code=422)
 
     app.add_middleware(RequestBoundary, token=settings.token)
+    app.include_router(retail_router)
 
     @app.get("/healthz")
     async def health():

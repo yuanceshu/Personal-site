@@ -1,0 +1,30 @@
+{
+  "gift_orders": {
+    "source": "references.md#gift_orders",
+    "product": "gift",
+    "conditions": {"amount": "down", "quantity": "down", "price": "flat"},
+    "title": "核查团购与节庆大单口径",
+    "brief": "核实团购是否并入日常销售，拆分两期团购及节庆大单后复核常规零售表现。",
+    "check": "建议门店核实团购订单是否并入日常销售；若已计入，请拆分两期团购及节庆大单，单独评估常规零售表现。",
+    "fallback": "若暂无细分订单明细，请优先核对销售渠道归属。"
+  },
+  "squid_supply": {
+    "source": "references.md#squid_supply",
+    "product": "squid",
+    "conditions": {"amount": "down", "quantity": "down", "price": "flat"},
+    "daily": "quantity",
+    "title": "核查现烤出炉与售罄时段",
+    "brief": "对照回落日期的出炉频次、售罄节点及营业时段，排查断货或供应不足。",
+    "check": "建议门店对照上述日期的出炉频次、售罄节点及营业时段，排查断货或供应不足；若供应正常，进一步核查同期客流与促销排期。",
+    "fallback": "若门店缺少出炉及售罄台账，请先行补录核实。"
+  },
+  "gift_price_volume": {
+    "source": "references.md#gift_price_volume",
+    "product": "gift",
+    "conditions": {"quantity": "down", "price": "down"},
+    "title": "核查折扣力度与规格结构",
+    "brief": "按同规格、同渠道口径复核礼盒让利折扣、销量及成交均价变化。",
+    "check": "建议核对期内礼盒规格结构、让利折扣及渠道占比，在同规格、同渠道口径下复核销量与成交均价变化。",
+    "fallback": "若规格明细待确认，请先核对商品编码及净含量口径。"
+  }
+}

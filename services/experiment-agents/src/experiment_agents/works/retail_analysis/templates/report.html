@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ brand }} · {{ "经营复盘" if temporary else "经营周报" }} {{ region.current.daily[0].date }}</title>
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/report.css">
+  <link rel="stylesheet" href="/projects/demos/retail-analysis/console.css">
+  <script defer src="/projects/demos/retail-analysis/chart.js"></script>
+  <script defer src="/projects/demos/retail-analysis/report.js"></script>
+</head>
+<body>
+{% set findings = report.findings|default({report.focus: report} if report.focus else {}) %}
+{% set primary = findings.get(report.focus) %}
+{% set rows = report.layout.rows if report.layout is defined else [] %}
+{% if report.layout is not defined %}
+  {% set legacy = namespace(blocks=[]) %}
+  {% for kind in report.blocks %}
+    {% set legacy.blocks = legacy.blocks + [{'type': kind, 'ref': 'region' if kind == 'stores' else report.focus}] %}
+  {% endfor %}
+  {% set rows = legacy.blocks|batch(2)|list %}
+{% endif %}
+{% macro daily_summary(item, group) %}
+  {% if item.changes and not group.delta.quantity %}
+    {% if not group.delta.amount %}两期合计持平，{% endif %}
+    {% for day in item.changes %}
+      {{ day.date[5:] }} {% if day.quantity %}{{ '少售' if day.quantity < 0 else '多售' }} {{ day.quantity|abs|number }} {{ group.unit }}{% else %}销售额变化 {{ day.amount|number }} 元{% endif %}{{ '，' if not loop.last else '。' }}
+    {% endfor %}
+  {% elif item.declines and item.peaks %}
+    {% set dates = item.declines|map(attribute='date')|list %}
+    {% if dates|length == group.current.daily|length and dates|length > 1 and item.peaks|length == dates|length %}
+      连续 {{ dates|length }} 天每日少售 {{ item.peak|number }} {{ group.unit }}。
+    {% elif dates|length > 1 %}
+      销量回落集中于 {{ dates|date_range }}（共 {{ dates|length }} 天），其中 {{ item.peaks|date_range }} {{ '并列' if item.peaks|length > 1 }}降幅最大（减少 {{ item.peak|number }} {{ group.unit }}{% if item.peak_share is defined and item.peaks|length == 1 %}，占该品项减量的 {{ item.peak_share|number }}%{% endif %}）。
+    {% else %}
+      {{ dates|date_range }} 减少 {{ item.peak|number }} {{ group.unit }}。
+    {% endif %}
+  {% elif item.changes and group.delta.quantity %}
+    期内共 {{ item.changes|length }} 天出现销售波动。
+  {% endif %}
+{% endmacro %}
+{% macro conclusion(item) %}
+  {% set group = report.metrics[item.focus] %}
+  {% set quantity = group.delta.quantity %}
+  {% set amount = group.delta.amount %}
+  {% set price = group.delta.get('price') %}
+  <h3>{{ group.name }}{% if quantity %} {{ '少售' if quantity < 0 else '多售' }} {{ quantity|abs|number }} {{ group.unit }}{% else %} 销量持平{% endif %}</h3>
+  <p>销售额{% if amount %}{{ '减少' if amount < 0 else '增加' }} <strong>{{ amount|abs|number }} 元</strong>{% else %}持平{% endif %}，{%- if price is none %}两期均价无法比较{%- elif price == 0 %}成交均价稳定在 <span class="unit">{{ group.current.price|number }} 元/{{ group.unit }}</span>{%- elif group.previous.price|number == group.current.price|number %}成交均价微{{ '降' if price < 0 else '升' }}，差额不足 0.01 元/{{ group.unit }}{%- else %}成交均价从 {{ group.previous.price|number }} {{ '降至' if price < 0 else '升至' }} <span class="unit">{{ group.current.price|number }} 元/{{ group.unit }}</span>{%- endif %}。{%- if item.split and quantity * price < 0 %}销量与均价影响{{ '完全' if not amount else '部分' }}抵消。{%- endif %}{%- if item.explains_total %}本期区域销售{{ '降幅' if amount < 0 else '增幅' }}完全集中于该品项。{%- endif %}</p>
+  {% if item.rates and item.rates.quantity and quantity %}
+    <p>销量由 {{ group.previous.quantity|number }} 变动至 {{ group.current.quantity|number }} {{ group.unit }}（{{ '下降' if quantity < 0 else '上升' }} {{ item.rates.quantity|abs|number }}%）。</p>
+  {% endif %}
+  {% if item.changes and (quantity or not amount) %}<p>{{ daily_summary(item, group) }}</p>{% endif %}
+{% endmacro %}
+{% macro compare_table(focus, item) %}
+  <div class="table-scroll">
+    <table aria-label="重点商品两期指标">
+      <thead><tr><th>指标</th><th>{{ '对比期' if temporary else '上周' }}</th><th>{{ '本期' if temporary else '本周' }}</th><th>差额</th></tr></thead>
+      <tbody>
+        {% for key, label in [('amount','销售额（元）'), ('quantity','销量（' ~ focus.unit ~ '）'), ('price','均价（元/' ~ focus.unit ~ '）')] %}
+        {% set delta_val = focus.delta.get(key) %}
+        <tr class="{{ 'emphasis' if delta_val }}">
+          <th>{{ label }}</th>
+          <td>{{ focus.previous[key]|number }}</td>
+          <td>{{ focus.current[key]|number }}</td>
+          <td class="{{ 'delta-down' if delta_val is not none and delta_val < 0 else 'delta-up' if delta_val is not none and delta_val > 0 else '' }}">{{ delta_val|number }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endmacro %}
+{% macro evidence(ref, title='查看依据') %}
+  {% set focus = report.metrics[ref] %}
+  {% set item = findings[ref] %}
+  {% set has_trend = namespace(value=false) %}
+  {% for row in rows %}
+    {% for component in row %}
+      {% if component.type == 'trend' and component.ref == ref %}{% set has_trend.value = true %}{% endif %}
+    {% endfor %}
+  {% endfor %}
+    <details class="evidence" id="evidence-{{ ref }}">
+      <summary><span class="summary-title"><strong>{{ title }}</strong><span>{{ focus.name }} · 两期核对明细</span></span></summary>
+      <div class="evidence-body">
+        {{ compare_table(focus, item) }}
+        {% if item.split %}
+          <h3>销售额变化拆解</h3>
+          <p>销量影响 {{ item.split.quantity|number }} 元，均价影响 {{ item.split.price|number }} 元，合计 {{ focus.delta.amount|number }} 元。</p>
+          <p class="note">拆解口径：先按对比期均价核算销量变化，再按本期销量核算均价变化。</p>
+        {% endif %}
+        {% if not has_trend.value and focus.current.daily|length > 1 and (focus.delta.quantity or item.declines) %}
+          <h3>每日销量（{{ focus.unit }}）</h3>
+          <div class="plot"><canvas data-chart="trend" data-ref="{{ ref }}" aria-label="重点商品每日销量对比"></canvas></div>
+        {% endif %}
+        <h3>每日销售明细</h3>
+        <div class="table-scroll">
+          <table class="daily-table" aria-label="重点商品每日销售明细">
+            <thead><tr><th>{{ '对比期' if temporary else '上周' }}日期</th><th>销量</th><th>销售额</th><th>{{ '本期' if temporary else '本周' }}日期</th><th>销量</th><th>销售额</th></tr></thead>
+            <tbody>
+              {% for current in focus.current.daily %}
+              {% set previous = focus.previous.daily[loop.index0] %}
+              <tr class="{{ 'is-drop' if current.quantity is not none and previous.quantity is not none and current.quantity < previous.quantity else '' }}">
+                <th>{{ previous.date[5:] }}</th><td>{{ previous.quantity|number }}</td><td>{{ previous.amount|number }}</td>
+                <th>{{ current.date[5:] }}</th><td>{{ current.quantity|number }}</td><td>{{ current.amount|number }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="note">口径说明：销量单位为{{ focus.unit }}，销售额单位为元；成交均价按各期销售额除以销量核算。</p>
+        {% if item.action and report.action_groups is defined %}
+          <h3>{{ item.action.title }}</h3>
+          <p>{{ item.action.check }}</p>
+          <p>{{ item.action.fallback|default(item.action.followup) }}</p>
+        {% endif %}
+      </div>
+    </details>
+{% endmacro %}
+{% macro store_values() %}
+  <div class="store-values">
+    {% for key in report.stores %}
+      {% set store = report.metrics[key] %}
+      <div class="store-chip">
+        <div class="store-chip-top">
+          <b>{{ store.name }}</b>
+          <span class="store-chip-amount">{% if store.current.amount is none %}无数据{% else %}{{ '已入账 ' if store.current.missing }}¥{{ store.current.amount|number }}{% endif %}</span>
+        </div>
+        <span class="store-chip-meta {{ 'is-down' if store.delta and store.delta.amount < 0 else 'is-up' if store.delta and store.delta.amount > 0 else '' }}">
+          {% if not store.delta %}暂不对比涨跌
+          {% elif store.delta.amount == 0 %}与{{ '对比期' if temporary else '上周' }}持平
+          {% else %}较{{ '对比期' if temporary else '上周' }} {{ store.delta.amount|number }} 元{% if store.rate is not none %}（{{ store.rate|number }}%）{% endif %}{% endif %}
+        </span>
+        {% if report.contributions and report.contributions[key] %}
+          <span class="store-chip-meta">占区域{{ '降额' if region.delta.amount < 0 else '增额' }} {{ report.contributions[key]|number }}%</span>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+{% set missing = region.current.missing + region.previous.missing %}
+{% set components = rows|sum(start=[]) %}
+{% include 'header.html' %}
+<main class="wrap">
+  <div class="report-source">
+    <a class="back-link" href="{{ base }}/">← 返回总览</a>
+    <span class="demo">{{ source|default('常规周报') }} · 示例数据</span>
+  </div>
+  <div class="heading">
+    <div>
+      <h1>{{ area }}{{ "经营复盘" if temporary else "经营周报" }}</h1>
+      <p class="scope">{{ scope }}
+        <span class="status {{ 'warning' if missing }}">{{ '部分缺数' if missing else '数据完整' }}</span>
+      </p>
+    </div>
+    {% if reports %}<nav class="week-switch" aria-label="切换周报">
+      {% for monday, item in reports.items() %}
+        {% set daily = item.metrics.region.current.daily %}
+        <a href="{{ base }}/weekly?week={{ monday }}" {% if monday == selected %}aria-current="page"{% endif %}>{{ daily[0].date[5:] }} 至 {{ daily[-1].date[5:] }}</a>
+      {% endfor %}
+    </nav>{% endif %}
+  </div>
+  <div class="dates">
+    <span>统计周期 <b>{{ region.current.daily|span }}</b></span>
+    <span>对比周期 <b>{{ region.previous.daily|span }}</b></span>
+    {% if versions|length > 1 %}
+      <details class="versions">
+        <summary>{{ '原版' if revision == 'legacy' else '版本 ' ~ revision }} · 历史（{{ versions|length }}）<span aria-hidden="true">▾</span></summary>
+        <div class="versions-menu">
+          {% for key in versions %}
+            <a href="{{ base }}/weekly?week={{ selected }}&amp;revision={{ key }}" {% if revision == key %}aria-current="page"{% endif %}>{{ '原版' if key == 'legacy' else '版本 ' ~ key }}{% if revision == key %}<span aria-hidden="true">✓</span>{% endif %}</a>
+          {% endfor %}
+        </div>
+      </details>
+    {% endif %}
+  </div>
+  <section class="summary">
+    <div class="total">
+      <h2>{{ '已入账销售额' if region.current.missing else '区域销售总额' }}</h2>
+      <div class="amount">{% if region.current.amount is none %}无数据{% else %}<small>¥</small>{{ region.current.amount|number }}{% endif %}</div>
+      {% if region.current.missing %}<p class="note">统计周期{{ region.current|coverage }}</p>{% endif %}
+      <div class="comparison">
+        {% if region.delta %}
+          {% if region.rate is not none %}
+          <span class="change {{ 'is-up' if region.rate > 0 else 'is-flat' if region.rate == 0 else '' }}">{{ '↓' if region.rate < 0 else '↑' if region.rate > 0 else '持平' }} {{ region.rate|abs|number }}%</span>
+          {% else %}
+          <span class="comparison-pill">差额 {{ region.delta.amount|number }} 元</span>
+          {% endif %}
+          {% if region.rate is not none and region.delta.amount %}<span>差额 {{ region.delta.amount|number }} 元</span>{% endif %}
+        {% else %}
+          <span class="comparison-pill">本期暂不对比涨跌</span>
+        {% endif %}
+        <span>{{ '对比期' if temporary else '上周' }}{{ '已入账' if region.previous.missing and region.previous.amount is not none }}
+          {% if region.previous.amount is none %}无数据{% else %}¥{{ region.previous.amount|number }}{% endif %}
+        </span>
+      </div>
+      {% if region.previous.missing %}<p class="note">对比周期{{ region.previous|coverage }}</p>{% endif %}
+    </div>
+    <div class="finding">
+      <h2>{{ "本期" if temporary else "本周" }}核心关注</h2>
+      {% if primary %}
+        {% set store_key = report.focus.split('.')[0] %}
+        {% set share = report.contributions[store_key] if report.contributions and not primary.explains_total else none %}
+        {{ conclusion(primary) }}
+        {% if primary.priority_reason or share %}
+          <p class="finding-attribution">{{ primary.priority_reason|default('') }}{% if primary.priority_reason and share %} · {% endif %}{% if share %}{{ report.metrics[store_key].name }}占区域{{ '降额' if region.delta.amount < 0 else '增额' }}的 {{ share|number }}%{% endif %}</p>
+        {% endif %}
+      {% elif missing %}
+        {% if report.metrics.values()|selectattr('unit')|selectattr('delta')|list %}
+          <h3>可比品项销售平稳，部分品项暂缺数据</h3>
+        {% else %}
+          <h3>缺少可比数据，建议优先核实缺失的销售记录</h3>
+        {% endif %}
+      {% else %}
+        <h3>各门店主要品项销售平稳，与{{ '对比周期' if temporary else '上周' }}持平</h3>
+      {% endif %}
+    </div>
+    {% if missing %}
+      <details class="notice">
+        <summary>暂缺 {{ missing|length }} 条销售记录（{{ '统计周期' if region.current.missing }}{{ '、' if region.current.missing and region.previous.missing }}{{ '对比周期' if region.previous.missing }}）</summary>
+        <p>以下记录暂未入账：{{ missing|join('、') }}。为确保口径严谨，受影响门店与区域暂不对比涨跌。</p>
+      </details>
+    {% endif %}
+    {% if primary and (report.layout is not defined or report.layout.summary_evidence) %}
+      {{ evidence(report.focus) }}
+    {% endif %}
+  </section>
+  {% if not components|selectattr('type', 'equalto', 'stores')|list %}
+    <section class="chart stores" style="margin-top: 20px;">
+      <h2>门店销售额 <small>单位 · 元</small></h2>
+      {{ store_values() }}
+    </section>
+  {% endif %}
+  {% for pair in report.offsets|default([]) %}
+    <p class="offset">
+      {% for key in pair.up %}{{ report.metrics[key].name }}增加 {{ report.metrics[key].delta.amount|number }} 元{% if not loop.last %}，{% endif %}{% endfor %}，
+      {% for key in pair.down %}{{ report.metrics[key].name }}减少 {{ report.metrics[key].delta.amount|abs|number }} 元{% if not loop.last %}，{% endif %}{% endfor %}。
+      两项{{ '完全' if not report.metrics[pair.parent].delta.amount else '部分' }}抵消，{{ report.metrics[pair.parent].name }}{{ '持平' if not report.metrics[pair.parent].delta.amount else '净变化 ' ~ (report.metrics[pair.parent].delta.amount|number) ~ ' 元' }}。
+    </p>
+  {% endfor %}
+  {% for row in rows %}
+    <div class="blocks">
+    {% for component in row %}
+      {% set block = component.type %}
+      {% set focus = report.metrics[component.ref] %}
+      {% set item = findings.get(component.ref) %}
+      {% if block == 'evidence' %}
+        {{ evidence(component.ref, component.title|default('查看依据')) }}
+      {% elif block == 'finding' %}
+        <section class="finding"><h2>{{ component.title|default('经营发现') }}</h2>{{ conclusion(item) }}</section>
+      {% elif block == 'comparison' %}
+        <section class="comparison-card">
+          <h2>{{ focus.name }} · {{ component.title|default('两期对比') }}</h2>
+          {{ compare_table(focus, item) }}
+        </section>
+      {% elif block == 'action' and report.action_groups is defined %}
+        {% for keys in report.action_groups if keys[0] == component.ref %}
+        <section class="action">
+          <div class="action-main">
+            <h2>{{ component.title|default('建议跟进') }}</h2>
+            <h3>{{ item.action.title }}</h3>
+            <p><span class="store-tag">{% for key in keys %}{{ report.metrics[key].name.split(' · ')[0] }}{{ '、' if not loop.last }}{% endfor %}</span>{{ item.action.brief|default(item.action.check) }}</p>
+          </div>
+          <div class="action-links">
+            {% for key in keys %}
+              <a href="#evidence-{{ key }}" class="evidence-link">{{ report.metrics[key].name }} · 查看依据 <span aria-hidden="true">↗</span></a>
+            {% endfor %}
+          </div>
+        </section>
+        {% endfor %}
+      {% elif block == 'action' %}
+        <section class="action">
+          <div class="action-main">
+            <h2>{{ component.title|default('建议跟进') }} · {{ focus.name }}</h2>
+            <h3>{{ item.action.title }}</h3>
+            {% if item.declines %}
+            {% set peak = item.declines|sort(attribute='quantity')|last %}
+            <p class="action-peak">销量回落集中于 {% for day in item.declines %}{{ day.date[5:] }}{% if not loop.last %}、{% endif %}{% endfor %}，其中 {{ peak.date[5:] }} 降幅最大（减少 {{ peak.quantity|number }} {{ focus.unit }}）。</p>
+            {% endif %}
+            <p>{{ item.action.check }}</p>
+            <p class="action-fallback">{{ item.action.fallback|default(item.action.followup) }}</p>
+          </div>
+          <div class="action-links">
+            <a href="#evidence-{{ component.ref }}" class="evidence-link">核对每日明细 <span aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      {% elif block == 'trend' %}
+        <section class="chart">
+          <h2>{{ focus.name }}{{ component.title|default('每日销量') }} <small>单位 · {{ focus.unit }}</small></h2>
+          <div class="plot"><canvas data-chart="trend" data-ref="{{ component.ref }}" aria-label="{{ focus.name }}每日销量"></canvas></div>
+        </section>
+      {% elif block == 'stores' %}
+        <section class="chart stores">
+          <h2>{{ component.title|default('门店销售额对比') }} <small>单位 · 元</small></h2>
+          <div class="stores-grid">
+            <div class="plot"><canvas data-chart="stores" aria-label="可比门店两期销售额对比"></canvas></div>
+            {{ store_values() }}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+    </div>
+  {% endfor %}
+  <div class="report-footer">
+    <a class="secondary-cta" href="{{ base }}/#analysis">自选时段复盘 <span aria-hidden="true">→</span></a>
+    {% if usage %}
+      <p class="meta-stats">DeepSeek · {{ usage|length }} 次调用 · {{ '%.1f'|format(elapsed) }}s · {{ usage|sum(attribute='input')|number }}/{{ usage|sum(attribute='output')|number }} tokens{% if fee is not none %} · 约 ¥{{ '%.4f'|format(fee) }}{% endif %}</p>
+    {% elif source|default('') in ['DeepSeek V4 Pro', '本机 Codex', '开发人员测试（勿选）'] and not primary %}
+      <p class="meta-stats">本期无显著波动，简报已直接生成。</p>
+    {% endif %}
+  </div>
+</main>
+<script type="application/json" id="snapshot" data-temporary="{{ 1 if temporary else 0 }}">{{ report|tojson }}</script>
+</body>
+</html>

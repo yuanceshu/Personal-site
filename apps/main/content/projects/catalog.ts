@@ -70,6 +70,13 @@ export const works: readonly WorkMeta[] = [
     parentId: "demos",
   },
   {
+    id: "retail-analysis",
+    title: "水一方经营分析助手",
+    category: "industry",
+    href: "/works/demos/retail-analysis",
+    parentId: "demos",
+  },
+  {
     id: "project-000",
     title: "Project 000",
     category: "teaching",
